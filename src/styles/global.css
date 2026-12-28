@@ -72,3 +72,14 @@ input.result { width: 100%; min-height: 0; }
 .footer .brand { color: var(--text); }
 .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; border-top: 1px solid var(--border); margin-top: 16px; padding-top: 16px; }
 .prose h2 { margin-top: 28px; } .prose a { color: var(--accent); }
+.support-page { max-width: 1100px; margin: 0 auto; padding-top: 24px; }
+.lead { border-bottom: 1px solid var(--border); padding-bottom: 32px; }
+.support { display: grid; gap: 40px; grid-template-columns: minmax(0, 1fr); margin-top: 32px; align-items: start; }
+@media (min-width: 800px) { .support { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); } }
+.faq { border-bottom: 1px solid var(--border); padding-block: 4px; }
+.faq h3 { font-size: 16px; margin-bottom: 0; }
+.support form { padding: 24px; gap: 16px; }
+.support input, .support select, .support textarea { width: 100%; display: block; background: var(--bg); }
+.support input[hidden] { display: none; }
+.link { color: var(--accent); text-decoration: underline; }
+.prose ul { padding-left: 20px; } .prose .card h2 { margin: 0; }

@@ -9,7 +9,7 @@ export function getStaticPaths() {
 }
 const { category } = Astro.props;
 ---
-<BaseLayout title={category.name} description={category.description}>
+<BaseLayout title={`${category.name} online gratis`} description={`${category.description} Gratis y sin registro: ${toolsIn(category.id).map((t) => t.name).join(', ')}.`}>
   <h1><Icon name={category.icon} size={34} /> {category.name}</h1>
   <p class="muted">{category.description}</p>
   <div class="grid auto">{toolsIn(category.id).map((t) => <ToolCard tool={t} />)}</div>

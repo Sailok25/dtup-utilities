@@ -4,7 +4,10 @@ import { defineConfig } from 'astro/config';
 const [owner, repo] = (process.env.GITHUB_REPOSITORY ?? '/').split('/');
 const userSite = repo?.toLowerCase() === `${owner}.github.io`.toLowerCase();
 
+// Si compras un dominio, escríbelo aquí: 'https://midominio.com'
+const DOMAIN = '';
+
 export default defineConfig({
-  site: owner ? `https://${owner}.github.io` : undefined,
-  base: repo && !userSite ? `/${repo}` : '/',
+  site: DOMAIN || (owner ? `https://${owner}.github.io` : undefined),
+  base: !DOMAIN && repo && !userSite ? `/${repo}` : '/',
 });

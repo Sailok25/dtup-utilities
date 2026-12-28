@@ -1,2 +1,2 @@
-// Pon aquí tu correo de soporte para que aparezca en la web.
-export const EMAIL = '';
+// Correo que recibe los mensajes del formulario de soporte.
+export const EMAIL = 'hello.sailokstudio@gmail.com';

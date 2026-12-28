@@ -1,18 +1,96 @@
 ---
-import InfoLayout from '../layouts/InfoLayout.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { categories, toolsIn, url } from '../data/site.js';
 import { EMAIL } from '../data/contact.js';
+
+const options = Object.fromEntries(categories.map((c) => [c.name, toolsIn(c.id).map((t) => t.name)]));
+const faqs = [
+  ['No puedo copiar un resultado', 'Permite el acceso al portapapeles o copia el texto a mano.'],
+  ['El conversor de monedas no carga', 'Comprueba tu conexión e inténtalo más tarde.'],
+  ['Han desaparecido mis marcas o récords', 'Se guardan solo en tu navegador y se pierden al borrar sus datos.'],
+  ['¿Se suben mis archivos?', 'No. Las herramientas procesan los archivos en tu navegador.'],
+];
 ---
-<InfoLayout title="Soporte">
-  <p>¿Algo no funciona o echas en falta una utilidad?</p>
-  <h2>Contacto</h2>
-  {EMAIL
-    ? <p>Escribe a <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
-    : <p>El correo de soporte estará disponible pronto.</p>}
-  <p>Indica la herramienta, qué hiciste, qué esperabas y qué navegador usas. No envíes contraseñas ni datos sensibles.</p>
-  <h2>Problemas frecuentes</h2>
-  <ul>
-    <li><strong>No se copia:</strong> permite el acceso al portapapeles o copia el texto a mano.</li>
-    <li><strong>No cargan las monedas:</strong> comprueba tu conexión e inténtalo más tarde.</li>
-    <li><strong>Desaparecieron tus marcas o récords:</strong> se guardan solo en tu navegador y se pierden al borrar sus datos.</li>
-  </ul>
-</InfoLayout>
+<BaseLayout title="Soporte y contacto" description="Informa de un fallo, envía una consulta o resuelve tus dudas sobre las herramientas de DTUP.">
+  <div class="support-page">
+    <h1>Soporte</h1>
+    <p class="muted lead">Contacta con nosotros o encuentra una respuesta rápida.</p>
+    <div class="support">
+      <section>
+        <h2>Preguntas frecuentes</h2>
+        {faqs.map(([q, a]) => <div class="faq"><h3>{q}</h3><p class="muted">{a}</p></div>)}
+        <div class="faq">
+          <h3>Privacidad</h3>
+          <p class="muted">Lee nuestra <a class="link" href={url('privacidad/')}>política de privacidad</a>.</p>
+        </div>
+      </section>
+
+      <form id="form" class="card" data-email={EMAIL} data-tools={JSON.stringify(options)}>
+        <h2>Contáctanos</h2>
+        <p class="muted">Cuéntanos qué falla o qué duda tienes.</p>
+        <label>Nombre <input name="Nombre" type="text" required maxlength="80" autocomplete="name" /></label>
+        <label>Email <input name="email" type="email" required autocomplete="email" /></label>
+        <label>Motivo
+          <select id="reason" name="Motivo" required>
+            <option value="">Selecciona…</option>
+            <option value="Fallo">Un servicio falla</option>
+            <option value="Consulta">Consulta</option>
+          </select>
+        </label>
+        <label>Categoría
+          <select id="category" name="Categoría">
+            <option value="">Selecciona…</option>
+            {categories.map((c) => <option>{c.name}</option>)}
+          </select>
+        </label>
+        <label>Herramienta <select id="tool" name="Herramienta" disabled><option value="">Elige antes una categoría</option></select></label>
+        <label>Mensaje <textarea name="Mensaje" rows="6" required maxlength="3000" placeholder="Describe el problema o la consulta. No incluyas contraseñas."></textarea></label>
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" hidden />
+        <p class="muted">El mensaje se envía a través de FormSubmit.</p>
+        <button id="send" class="btn primary">Enviar mensaje</button>
+        <p id="status" role="status"></p>
+      </form>
+    </div>
+  </div>
+</BaseLayout>
+<script>
+  import { $, on } from '../scripts/ui.js';
+  const form = $('#form');
+  const tools = JSON.parse(form.dataset.tools);
+
+  function fillTools() {
+    const list = tools[$('#category').value] ?? [];
+    const first = list.length ? 'Selecciona…' : 'Elige antes una categoría';
+    $('#tool').replaceChildren(new Option(first, ''), ...list.map((t) => new Option(t)));
+    $('#tool').disabled = !list.length;
+  }
+  on('#category', fillTools, 'change');
+  // En un fallo, categoría y herramienta son obligatorias.
+  on('#reason', () => {
+    $('#category').required = $('#tool').required = $('#reason').value === 'Fallo';
+  }, 'change');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(form));
+    data._subject = `[DTUP] ${data.Motivo}: ${data['Herramienta'] || 'General'}`;
+    $('#send').disabled = true;
+    $('#status').textContent = 'Enviando…';
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${form.dataset.email}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(data),
+      });
+      const reply = await res.json();
+      if (!res.ok || String(reply.success) !== 'true') throw new Error(reply.message);
+      form.reset();
+      fillTools();
+      $('#category').required = $('#tool').required = false;
+      $('#status').textContent = '✓ Mensaje enviado.';
+    } catch {
+      $('#status').textContent = `No se pudo enviar. Escribe a ${form.dataset.email}.`;
+    }
+    $('#send').disabled = false;
+  });
+</script>

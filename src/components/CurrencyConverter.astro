@@ -1,0 +1,71 @@
+---
+const { from = 'EUR', to = 'USD' } = Astro.props;
+---
+<label>Importe <input id="amount" type="number" min="0" step="any" value="100" /></label>
+<div class="grid two">
+  <label>De <select id="from" data-initial={from}></select></label>
+  <label>A <select id="to" data-initial={to}></select></label>
+</div>
+<output id="result" class="result">Cargando…</output>
+<p id="date" class="muted"></p>
+<script>
+  const API = 'https://api.frankfurter.dev/v1';
+  const $ = (s) => document.querySelector(s);
+  const get = async (path) => {
+    const res = await fetch(API + path);
+    if (!res.ok) throw new Error(res.status);
+    return res.json();
+  };
+  let request = 0;
+
+  async function convert() {
+    const id = ++request;
+    const amount = Number($('#amount').value);
+    const from = $('#from').value;
+    const to = $('#to').value;
+    $('#date').textContent = '';
+    try {
+      const data = from === to ? null : await get(`/latest?base=${from}&symbols=${to}`);
+      if (id !== request) return; // llegó una consulta más nueva
+      const value = amount * (data ? data.rates[to] : 1);
+      $('#result').textContent = value.toLocaleString('es-ES', { style: 'currency', currency: to });
+      if (data) $('#date').textContent = `Tasa del ${data.date} · Banco Central Europeo (vía Frankfurter)`;
+    } catch {
+      if (id === request) $('#result').textContent = 'No se pudieron cargar las tasas.';
+    }
+  }
+
+  // Tabla de importes habituales (solo en las páginas de un par).
+  async function table() {
+    const el = $('#table');
+    if (!el) return;
+    const { from, to } = el.dataset;
+    try {
+      const rate = (await get(`/latest?base=${from}&symbols=${to}`)).rates[to];
+      const money = (v, c) => v.toLocaleString('es-ES', { style: 'currency', currency: c });
+      el.replaceChildren(...[1, 5, 10, 50, 100, 500, 1000].map((n) => {
+        const li = document.createElement('li');
+        li.textContent = `${money(n, from)} = ${money(n * rate, to)}`;
+        return li;
+      }));
+    } catch {
+      el.textContent = 'No se pudo cargar la tabla.';
+    }
+  }
+
+  async function start() {
+    try {
+      const currencies = await get('/currencies');
+      for (const [select, initial] of [['#from', $('#from').dataset.initial], ['#to', $('#to').dataset.initial]]) {
+        $(select).append(...Object.entries(currencies).map(([code, name]) => new Option(`${code} - ${name}`, code)));
+        $(select).value = initial;
+      }
+      ['#amount', '#from', '#to'].forEach((s) => $(s).addEventListener('input', convert));
+      convert();
+      table();
+    } catch {
+      $('#result').textContent = 'No se pudieron cargar las tasas.';
+    }
+  }
+  start();
+</script>

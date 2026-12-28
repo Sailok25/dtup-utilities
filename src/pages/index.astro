@@ -7,7 +7,11 @@ import { SITE, categories, toolsIn, url } from '../data/site.js';
 // Herramientas visibles por categoría en la portada.
 const LIMIT = 4;
 ---
-<BaseLayout>
+<BaseLayout
+  title="Herramientas online gratis: generadores y conversores"
+  description="Generador de contraseñas, conversor de monedas, códigos QR, contador de texto y más utilidades gratis y sin registro."
+  schema={{ '@type': 'WebSite', name: SITE.name, inLanguage: 'es' }}
+>
   <section class="hero">
     <h1>Todas tus utilidades web<br />en un solo lugar</h1>
     <p class="muted">{SITE.tagline}</p>

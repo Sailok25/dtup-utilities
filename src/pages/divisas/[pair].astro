@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CurrencyConverter from '../../components/CurrencyConverter.astro';
+import { PAIRS, NAMES } from '../../data/pairs.js';
+import { url } from '../../data/site.js';
+
+export function getStaticPaths() {
+  return PAIRS.map((p) => ({ params: { pair: p.slug }, props: p }));
+}
+const { from, to, note, slug } = Astro.props;
+const title = `${from} a ${to}: convertir ${NAMES[from]} a ${NAMES[to]}`;
+const description = `Conversor de ${from} a ${to} con tasa diaria de referencia y tabla de importes. ${note}`;
+---
+<BaseLayout title={title} description={description}>
+  <div class="narrow prose">
+    <p class="crumbs"><a href={url()}>Inicio</a> › <a href={url('monedas/')}>Conversor de monedas</a> › {from} a {to}</p>
+    <h1>Convertir {from} a {to}</h1>
+    <p>Calcula cuánto es un importe en {NAMES[from]} en {NAMES[to]}. {note}</p>
+    <div class="panel"><CurrencyConverter from={from} to={to} /></div>
+    <h2>Tabla de {from} a {to}</h2>
+    <ul id="table" data-from={from} data-to={to}><li>Cargando…</li></ul>
+    <h2>¿De dónde sale la tasa?</h2>
+    <p>Son tasas de referencia del Banco Central Europeo, obtenidas a través de Frankfurter. Se publican por días laborables y tu banco puede aplicar otro cambio o comisiones.</p>
+    <h2>Otras conversiones</h2>
+    <ul>{PAIRS.filter((p) => p.slug !== slug).map((p) => <li><a href={url(`divisas/${p.slug}/`)}>{p.from} a {p.to}</a></li>)}</ul>
+  </div>
+</BaseLayout>
