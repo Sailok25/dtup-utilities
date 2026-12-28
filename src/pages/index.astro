@@ -2,7 +2,10 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import ToolCard from '../components/ToolCard.astro';
-import { SITE, categories, toolsIn } from '../data/site.js';
+import { SITE, categories, toolsIn, url } from '../data/site.js';
+
+// Herramientas visibles por categoría en la portada.
+const LIMIT = 4;
 ---
 <BaseLayout>
   <section class="hero">
@@ -11,11 +14,14 @@ import { SITE, categories, toolsIn } from '../data/site.js';
     <input id="search" class="search" type="search" placeholder="Buscar herramienta…" aria-label="Buscar herramienta" />
     <p id="empty" class="muted" hidden>No hay herramientas con ese nombre.</p>
   </section>
-  <div class="grid two">
+  <div class="grid auto">
     {categories.map((c) => (
       <section class="card category" id={c.id}>
         <h2><Icon name={c.icon} /> {c.name}</h2>
-        {toolsIn(c.id).map((t) => <ToolCard tool={t} />)}
+        {toolsIn(c.id).map((t, i) => <ToolCard tool={t} extra={i >= LIMIT} />)}
+        {toolsIn(c.id).length > LIMIT && (
+          <a class="btn more" href={url(`${c.id}/`)}>Ver más ({toolsIn(c.id).length - LIMIT})</a>
+        )}
       </section>
     ))}
   </div>
@@ -33,6 +39,8 @@ import { SITE, categories, toolsIn } from '../data/site.js';
         if (!tool.hidden) shown++;
       });
       section.hidden = !shown;
+      // Al buscar se muestran todas las coincidencias.
+      section.classList.toggle('searching', q !== '');
       total += shown;
     });
     document.querySelector('#empty').hidden = total > 0;

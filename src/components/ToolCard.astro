@@ -1,9 +1,9 @@
 ---
 import { url } from '../data/site.js';
 import Icon from './Icon.astro';
-const { tool } = Astro.props;
+const { tool, extra = false } = Astro.props;
 ---
-<a class="card tool" href={url(`${tool.slug}/`)} data-search={`${tool.name} ${tool.description}`}>
+<a class:list={['card', 'tool', { extra }]} href={url(`${tool.slug}/`)} data-search={`${tool.name} ${tool.description}`}>
   <Icon name={tool.icon} />
   <span><strong>{tool.name}</strong><small>{tool.description}</small></span>
   <span aria-hidden="true">›</span>

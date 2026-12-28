@@ -2,4 +2,4 @@
 import { url } from '../data/site.js';
 const { category, title } = Astro.props;
 ---
-<p class="crumbs"><a href={url()}>Inicio</a> › <a href={url(`${category.id}/`)}>{category.name}</a> › {title} <span class="badge">Herramienta gratuita</span></p>
+<p class="crumbs"><a href={url()}>Inicio</a> › <a href={url(`${category.id}/`)}>{category.name}</a> › {title}</p>

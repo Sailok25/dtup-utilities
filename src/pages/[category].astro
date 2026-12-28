@@ -12,5 +12,5 @@ const { category } = Astro.props;
 <BaseLayout title={category.name} description={category.description}>
   <h1><Icon name={category.icon} size={34} /> {category.name}</h1>
   <p class="muted">{category.description}</p>
-  <div class="grid two">{toolsIn(category.id).map((t) => <ToolCard tool={t} />)}</div>
+  <div class="grid auto">{toolsIn(category.id).map((t) => <ToolCard tool={t} />)}</div>
 </BaseLayout>
