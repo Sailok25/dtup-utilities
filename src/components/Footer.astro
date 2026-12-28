@@ -1,1 +1,20 @@
-<footer class="footer"><div class="container">© 2026 Alba Ayala</div></footer>
+---
+import { SITE, categories, url } from '../data/site.js';
+import { logo } from '../data/logo.js';
+---
+<footer class="footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand" href={url()}><img src={logo()} alt="" width="34" height="34" />{SITE.name}</a>
+      <p>{SITE.tagline}</p>
+    </div>
+    <div>
+      <h2>Categorías</h2>
+      <ul class="columns">{categories.map((c) => <li><a href={url(`${c.id}/`)}>{c.name}</a></li>)}</ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© 2026 Alba Ayala</span>
+    <a href="#top">Volver arriba ↑</a>
+  </div>
+</footer>

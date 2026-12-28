@@ -63,3 +63,11 @@ input.result { width: 100%; min-height: 0; }
 .category:not(.searching) .extra { display: none; }
 .category.searching .more { display: none; }
 .more { margin-top: auto; text-align: center; }
+.footer-grid { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); }
+.footer h2 { color: var(--text); font-size: 15px; margin-bottom: 8px; }
+.footer ul { list-style: none; margin: 0; padding: 0; }
+.footer .columns { columns: 2; }
+.footer li { margin-bottom: 6px; }
+.footer a:hover { color: var(--accent); }
+.footer .brand { color: var(--text); }
+.footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; border-top: 1px solid var(--border); margin-top: 16px; padding-top: 16px; }
