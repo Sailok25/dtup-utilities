@@ -1,5 +1,6 @@
 ---
 import { SITE, categories, url } from '../data/site.js';
+import ThemeToggle from './ThemeToggle.astro';
 import { logo } from '../data/logo.js';
 ---
 <header class="header">
@@ -8,5 +9,6 @@ import { logo } from '../data/logo.js';
     <nav>
       {categories.map((c) => <a href={url(`${c.id}/`)}>{c.name}</a>)}
     </nav>
+    <div class="tools-bar"><ThemeToggle /></div>
   </div>
 </header>

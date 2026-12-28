@@ -83,3 +83,10 @@ input.result { width: 100%; min-height: 0; }
 .support input[hidden] { display: none; }
 .link { color: var(--accent); text-decoration: underline; }
 .prose ul { padding-left: 20px; } .prose .card h2 { margin: 0; }
+:root[data-theme="light"] { color-scheme: light; --bg: #f6f6f8; --surface: #ffffff; --border: #dcdde3; --text: #17181d; --muted: #5b5f6b; --accent: #d7262f; }
+:root[data-theme="light"] .primary, :root[data-theme="light"] .month button.marked { color: #fff; }
+.diff ins, .diff del { color: #fff; }
+.tools-bar { display: flex; align-items: center; gap: 8px; }
+.icon-btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 10px; font-size: 14px; }
+.moon, :root[data-theme="light"] .sun { display: none; }
+:root[data-theme="light"] .moon { display: inline; }
