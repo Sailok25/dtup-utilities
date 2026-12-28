@@ -1,14 +1,17 @@
 ---
 import ToolLayout from '../layouts/ToolLayout.astro';
+import { useI18n } from '../i18n/routes.js';
+const { t } = useI18n(Astro.url);
 ---
 <ToolLayout slug="formatos-texto">
-<label>Texto <textarea id="input" rows="4">hola mundo desde mi web</textarea></label>
+<label>{t("Texto")} <textarea id="input" rows="4">{t("hola mundo desde mi web")}</textarea></label>
 <div id="list" class="grid two"></div>
 </ToolLayout>
 <script>
+import { t } from '../i18n/client.js';
 import { $, on, rows } from '../scripts/ui.js';
 import { formats } from '../scripts/text.js';
-const update = () => rows('#list', formats($('#input').value));
+const update = () => rows('#list', formats($('#input').value).map(([n, v]) => [t(n), v]));
 on('#input', update);
 update();
 </script>

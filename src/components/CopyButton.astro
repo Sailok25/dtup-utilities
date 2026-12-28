@@ -1,4 +1,7 @@
 ---
 const { target, label = 'Copiar' } = Astro.props;
+
+import { useI18n } from '../i18n/routes.js';
+const { t } = useI18n(Astro.url);
 ---
-<button class="btn" data-copy={target}>{label}</button>
+<button class="btn" data-copy={target}>{t(label)}</button>

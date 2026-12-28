@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CurrencyConverter from '../components/CurrencyConverter.astro';
+import { PAIRS, NAMES } from '../data/pairs.js';
+import { useI18n } from '../i18n/routes.js';
+const { from, to: target, note, slug } = Astro.props;
+const { lang, t, to } = useI18n(Astro.url);
+const a = t(NAMES[from]), b = t(NAMES[target]);
+const en = lang === 'en';
+const title = en ? `${from} to ${target}: convert ${a} to ${b}` : `${from} a ${target}: convertir ${a} a ${b}`;
+const description = `${en ? `${from} to ${target} converter with a daily reference rate and amount table.` : `Conversor de ${from} a ${target} con tasa diaria de referencia y tabla de importes.`} ${t(note)}`;
+---
+<BaseLayout title={title} description={description}>
+  <div class="narrow prose">
+    <p class="crumbs"><a href={to('')}>{t('Inicio')}</a> › <a href={to('monedas/')}>{t('Conversor de monedas')}</a> › {from} → {target}</p>
+    <h1>{en ? `Convert ${from} to ${target}` : `Convertir ${from} a ${target}`}</h1>
+    <p>{en ? `Work out how much an amount in ${a} is in ${b}.` : `Calcula cuánto es un importe en ${a} en ${b}.`} {t(note)}</p>
+    <div class="panel"><CurrencyConverter from={from} to={target} /></div>
+    <h2>{en ? `${from} to ${target} table` : `Tabla de ${from} a ${target}`}</h2>
+    <ul id="table" data-from={from} data-to={target}><li>{t('Cargando…')}</li></ul>
+    <h2>{t('¿De dónde sale la tasa?')}</h2>
+    <p>{t('Son tasas de referencia del Banco Central Europeo, obtenidas a través de Frankfurter. Se publican por días laborables y tu banco puede aplicar otro cambio o comisiones.')}</p>
+    <h2>{t('Otras conversiones')}</h2>
+    <ul>{PAIRS.filter((p) => p.slug !== slug).map((p) => <li><a href={to(`divisas/${p.slug}/`)}>{p.from} → {p.to}</a></li>)}</ul>
+  </div>
+</BaseLayout>

@@ -1,0 +1,10 @@
+---
+import PairView from '../../../views/PairView.astro';
+import { PAIRS } from '../../../data/pairs.js';
+import { PATHS } from '../../../i18n/routes.js';
+
+export function getStaticPaths() {
+  return PAIRS.map((p) => ({ params: { pair: PATHS[`divisas/${p.slug}/`].split('/')[1] }, props: p }));
+}
+---
+<PairView {...Astro.props} />

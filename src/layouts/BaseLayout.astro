@@ -4,12 +4,17 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { SITE, url } from '../data/site.js';
 import { logo } from '../data/logo.js';
-const { title, description = SITE.tagline, schema } = Astro.props;
+const { title, description: rawDescription, schema } = Astro.props;
 const fullTitle = title ? `${title} | ${SITE.name}` : SITE.name;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+import { useI18n, alternates } from '../i18n/routes.js';
+const { lang, t } = useI18n(Astro.url);
+const description = rawDescription ?? t(SITE.tagline);
+const other = alternates(Astro.url);
+const absolute = (path) => new URL(path, Astro.site).href;
 ---
 <!doctype html>
-<html lang="es">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <script is:inline>
@@ -25,8 +30,10 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
     <link rel="icon" href={logo()} />
     <title>{fullTitle}</title>
     {canonical && <link rel="canonical" href={canonical} />}
+    {Astro.site && ['es', 'en'].map((code) => <link rel="alternate" hreflang={code} href={absolute(other[code])} />)}
+    {Astro.site && <link rel="alternate" hreflang="x-default" href={absolute(other.es)} />}
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="es_ES" />
+    <meta property="og:locale" content={lang === 'en' ? 'en_GB' : 'es_ES'} />
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />

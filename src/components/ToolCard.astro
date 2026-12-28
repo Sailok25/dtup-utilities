@@ -2,9 +2,11 @@
 import { url } from '../data/site.js';
 import Icon from './Icon.astro';
 const { tool, extra = false } = Astro.props;
+import { useI18n } from '../i18n/routes.js';
+const { t, to } = useI18n(Astro.url);
 ---
-<a class:list={['card', 'tool', { extra }]} href={url(`${tool.slug}/`)} data-search={`${tool.name} ${tool.description}`}>
+<a class:list={['card', 'tool', { extra }]} href={to(`${tool.slug}/`)} data-search={`${t(tool.name)} ${t(tool.description)}`}>
   <Icon name={tool.icon} />
-  <span><strong>{tool.name}</strong><small>{tool.description}</small></span>
+  <span><strong>{t(tool.name)}</strong><small>{t(tool.description)}</small></span>
   <span aria-hidden="true">›</span>
 </a>

@@ -1,20 +1,23 @@
 ---
 import ToolLayout from '../layouts/ToolLayout.astro';
+import { useI18n } from '../i18n/routes.js';
+const { t } = useI18n(Astro.url);
 ---
 <ToolLayout slug="cara-o-cruz">
 <output id="result" class="result big">—</output>
-<button id="go" class="btn primary">Lanzar moneda</button>
-<p id="stats" class="muted">Cara: 0 · Cruz: 0</p>
-<button id="reset" class="btn">Reiniciar estadísticas</button>
+<button id="go" class="btn primary">{t("Lanzar moneda")}</button>
+<p id="stats" class="muted">{t("Cara: 0 · Cruz: 0")}</p>
+<button id="reset" class="btn">{t("Reiniciar estadísticas")}</button>
 </ToolLayout>
 <script>
+import { t } from '../i18n/client.js';
 import { randomInt } from '../scripts/random.js';
 import { $, on } from '../scripts/ui.js';
 let count = [0, 0];
 const show = () => {
   const total = count[0] + count[1];
-  $('#stats').textContent = `Cara: ${count[0]} · Cruz: ${count[1]}${total ? ` · ${Math.round(count[0] / total * 100)}% cara` : ''}`;
+  $('#stats').textContent = `${t('Cara: {a} · Cruz: {b}', { a: count[0], b: count[1] })}${total ? ` · ${Math.round(count[0] / total * 100)}% ${t('Cara')}` : ''}`;
 };
-on('#go', () => { const r = randomInt(2); count[r]++; $('#result').textContent = r ? 'Cruz' : 'Cara'; show(); }, 'click');
+on('#go', () => { const r = randomInt(2); count[r]++; $('#result').textContent = r ? t('Cruz') : t('Cara'); show(); }, 'click');
 on('#reset', () => { count = [0, 0]; $('#result').textContent = '—'; show(); }, 'click');
 </script>

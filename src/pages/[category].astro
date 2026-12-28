@@ -1,16 +1,9 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import ToolCard from '../components/ToolCard.astro';
-import Icon from '../components/Icon.astro';
-import { categories, toolsIn } from '../data/site.js';
+import CategoryView from '../views/CategoryView.astro';
+import { categories } from '../data/site.js';
 
 export function getStaticPaths() {
   return categories.map((c) => ({ params: { category: c.id }, props: { category: c } }));
 }
-const { category } = Astro.props;
 ---
-<BaseLayout title={`${category.name} online gratis`} description={`${category.description} Gratis y sin registro: ${toolsIn(category.id).map((t) => t.name).join(', ')}.`}>
-  <h1><Icon name={category.icon} size={34} /> {category.name}</h1>
-  <p class="muted">{category.description}</p>
-  <div class="grid auto">{toolsIn(category.id).map((t) => <ToolCard tool={t} />)}</div>
-</BaseLayout>
+<CategoryView category={Astro.props.category} />

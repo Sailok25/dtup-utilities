@@ -1,13 +1,15 @@
 ---
 import ToolLayout from '../layouts/ToolLayout.astro';
 import TextIO from '../components/TextIO.astro';
+import { useI18n } from '../i18n/routes.js';
+const { t } = useI18n(Astro.url);
 ---
 <ToolLayout slug="morse">
-<TextIO placeholder="Texto o código Morse">
-<div class="actions"><button id="enc" class="btn primary">Texto → Morse</button><button id="dec" class="btn">Morse → Texto</button></div>
+<TextIO placeholder={t("Texto o código Morse")}>
+<div class="actions"><button id="enc" class="btn primary">{t("Texto → Morse")}</button><button id="dec" class="btn">{t("Morse → Texto")}</button></div>
 </TextIO>
-<label>Velocidad: <strong id="wpm-label">15</strong> palabras/min <input id="wpm" type="range" min="5" max="35" value="15" /></label>
-<div class="actions"><button id="play" class="btn primary">Reproducir Morse</button><button id="stop" class="btn">Parar</button></div>
+<label>{t("Velocidad:")} <strong id="wpm-label">15</strong> {t("palabras/min")} <input id="wpm" type="range" min="5" max="35" value="15" /></label>
+<div class="actions"><button id="play" class="btn primary">{t("Reproducir Morse")}</button><button id="stop" class="btn">{t("Parar")}</button></div>
 </ToolLayout>
 <script>
 import { $, on } from '../scripts/ui.js';

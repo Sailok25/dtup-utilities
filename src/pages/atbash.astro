@@ -1,6 +1,8 @@
 ---
 import ToolLayout from '../layouts/ToolLayout.astro';
 import TextIO from '../components/TextIO.astro';
+import { useI18n } from '../i18n/routes.js';
+const { t } = useI18n(Astro.url);
 ---
 <ToolLayout slug="atbash">
 <TextIO />

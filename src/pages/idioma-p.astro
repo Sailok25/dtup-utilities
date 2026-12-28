@@ -1,10 +1,12 @@
 ---
 import ToolLayout from '../layouts/ToolLayout.astro';
 import TextIO from '../components/TextIO.astro';
+import { useI18n } from '../i18n/routes.js';
+const { t } = useI18n(Astro.url);
 ---
 <ToolLayout slug="idioma-p">
 <TextIO>
-<label>Modo <select id="mode"><option value="to">Texto → Idioma P</option><option value="from">Idioma P → Texto</option></select></label>
+<label>{t("Modo")} <select id="mode"><option value="to">{t("Texto → Idioma P")}</option><option value="from">{t("Idioma P → Texto")}</option></select></label>
 </TextIO>
 </ToolLayout>
 <script>

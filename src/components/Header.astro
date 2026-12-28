@@ -2,13 +2,16 @@
 import { SITE, categories, url } from '../data/site.js';
 import ThemeToggle from './ThemeToggle.astro';
 import { logo } from '../data/logo.js';
+import { useI18n, alternates } from '../i18n/routes.js';
+const { lang, t, to } = useI18n(Astro.url);
+const other = alternates(Astro.url);
 ---
 <header class="header">
   <div class="container bar">
-    <a class="brand" href={url()}><img src={logo()} alt="" width="34" height="34" />{SITE.name}</a>
+    <a class="brand" href={to('')}><img src={logo()} alt="" width="34" height="34" />{SITE.name}</a>
     <nav>
-      {categories.map((c) => <a href={url(`${c.id}/`)}>{c.name}</a>)}
+      {categories.map((c) => <a href={to(`${c.id}/`)}>{t(c.name)}</a>)}
     </nav>
-    <div class="tools-bar"><ThemeToggle /></div>
+    <div class="tools-bar"><a class="btn icon-btn" href={other[lang === 'en' ? 'es' : 'en']} hreflang={lang === 'en' ? 'es' : 'en'}>{lang === 'en' ? 'ES' : 'EN'}</a><ThemeToggle /></div>
   </div>
 </header>

@@ -1,28 +1,30 @@
 ---
 import { SITE, categories, url } from '../data/site.js';
 import { logo } from '../data/logo.js';
+import { useI18n } from '../i18n/routes.js';
+const { t, to } = useI18n(Astro.url);
 ---
 <footer class="footer">
   <div class="container footer-grid">
     <div>
-      <a class="brand" href={url()}><img src={logo()} alt="" width="34" height="34" />{SITE.name}</a>
-      <p>{SITE.tagline}</p>
+      <a class="brand" href={to('')}><img src={logo()} alt="" width="34" height="34" />{SITE.name}</a>
+      <p>{t(SITE.tagline)}</p>
     </div>
     <div>
-      <h2>Categorías</h2>
-      <ul class="columns">{categories.map((c) => <li><a href={url(`${c.id}/`)}>{c.name}</a></li>)}</ul>
+      <h2>{t("Categorías")}</h2>
+      <ul class="columns">{categories.map((c) => <li><a href={to(`${c.id}/`)}>{t(c.name)}</a></li>)}</ul>
     </div>
     <div>
-      <h2>Ayuda y legal</h2>
+      <h2>{t("Ayuda y legal")}</h2>
       <ul>
-        <li><a href={url('soporte/')}>Soporte</a></li>
-        <li><a href={url('terminos/')}>Términos y servicios</a></li>
-        <li><a href={url('privacidad/')}>Privacidad</a></li>
+        <li><a href={to('soporte/')}>{t("Soporte")}</a></li>
+        <li><a href={to('terminos/')}>{t("Términos y servicios")}</a></li>
+        <li><a href={to('privacidad/')}>{t("Privacidad")}</a></li>
       </ul>
     </div>
   </div>
   <div class="container footer-bottom">
     <span>© 2026 Alba Ayala</span>
-    <a href="#top">Volver arriba ↑</a>
+    <a href="#top">{t("Volver arriba ↑")}</a>
   </div>
 </footer>

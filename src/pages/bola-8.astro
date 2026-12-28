@@ -1,14 +1,17 @@
 ---
 import ToolLayout from '../layouts/ToolLayout.astro';
+import { useI18n } from '../i18n/routes.js';
+const { t } = useI18n(Astro.url);
 ---
 <ToolLayout slug="bola-8">
-<label>Tu pregunta <input id="q" placeholder="¿Me saldrá bien?" /></label>
-<button id="go" class="btn primary">Agitar la bola</button>
+<label>{t("Tu pregunta")} <input id="q" placeholder={t("¿Me saldrá bien?")} /></label>
+<button id="go" class="btn primary">{t("Agitar la bola")}</button>
 <output id="result" class="result big">8</output>
 </ToolLayout>
 <script>
+import { t } from '../i18n/client.js';
 import { randomInt } from '../scripts/random.js';
 import { $, on } from '../scripts/ui.js';
-const A = ['Sí', 'Sin duda', 'Todo apunta a que sí', 'Probablemente', 'Pregunta más tarde', 'No está claro', 'No cuentes con ello', 'Mi respuesta es no', 'Muy dudoso', 'No'];
-on('#go', () => ($('#result').textContent = $('#q').value.trim() ? A[randomInt(A.length)] : 'Escribe una pregunta'), 'click');
+const A = [t('Sí'), t('Sin duda'), t('Todo apunta a que sí'), t('Probablemente'), t('Pregunta más tarde'), t('No está claro'), t('No cuentes con ello'), t('Mi respuesta es no'), t('Muy dudoso'), t('No')];
+on('#go', () => ($('#result').textContent = $('#q').value.trim() ? A[randomInt(A.length)] : t('Escribe una pregunta')), 'click');
 </script>

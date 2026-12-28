@@ -1,5 +1,7 @@
 ---
 import { url } from '../data/site.js';
 const { category, title } = Astro.props;
+import { useI18n } from '../i18n/routes.js';
+const { t, to } = useI18n(Astro.url);
 ---
-<p class="crumbs"><a href={url()}>Inicio</a> › <a href={url(`${category.id}/`)}>{category.name}</a> › {title}</p>
+<p class="crumbs"><a href={to('')}>{t('Inicio')}</a> › <a href={to(`${category.id}/`)}>{t(category.name)}</a> › {title}</p>

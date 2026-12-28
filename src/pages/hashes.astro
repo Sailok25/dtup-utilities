@@ -1,23 +1,26 @@
 ---
 import ToolLayout from '../layouts/ToolLayout.astro';
 import InfoBox from '../components/InfoBox.astro';
+import { useI18n } from '../i18n/routes.js';
+const { t } = useI18n(Astro.url);
 ---
 <ToolLayout slug="hashes">
-<label>Texto <textarea id="input" rows="4"></textarea></label>
-<label>…o un archivo <input id="file" type="file" /></label>
+<label>{t("Texto")} <textarea id="input" rows="4"></textarea></label>
+<label>{t("…o un archivo")} <input id="file" type="file" /></label>
 <div id="list" class="grid"></div>
-<label>Comparar con este hash <input id="compare" /></label>
+<label>{t("Comparar con este hash")} <input id="compare" /></label>
 <p id="match"></p>
-<InfoBox slot="info" title="Seguridad y usos">MD5 y SHA-1 están rotos: úsalos solo para detectar errores accidentales. SHA-256 y SHA-512 sirven para verificar integridad. Ninguno, por sí solo, es adecuado para guardar contraseñas.</InfoBox>
+<InfoBox slot="info" title={t("Seguridad y usos")}>{t("MD5 y SHA-1 están rotos: úsalos solo para detectar errores accidentales. SHA-256 y SHA-512 sirven para verificar integridad. Ninguno, por sí solo, es adecuado para guardar contraseñas.")}</InfoBox>
 </ToolLayout>
 <script>
+import { t } from '../i18n/client.js';
 import { md5 } from 'js-md5';
 import { $, on, rows } from '../scripts/ui.js';
 let current = [], request = 0;
 const compare = () => {
   const x = $('#compare').value.trim().toLowerCase();
   const hit = current.find((h) => h[1] === x);
-  $('#match').textContent = !x ? '' : hit ? `✓ Coincide (${hit[0]})` : '✗ No coincide';
+  $('#match').textContent = !x ? '' : hit ? t('✓ Coincide ({name})', { name: hit[0] }) : t('✗ No coincide');
 };
 async function update(fromFile) {
   const id = ++request;

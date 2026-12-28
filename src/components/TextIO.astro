@@ -1,9 +1,11 @@
 ---
 // Caja de entrada + resultado, usada por los conversores.
 import CopyButton from './CopyButton.astro';
-const { placeholder = 'Escribe aquí…' } = Astro.props;
+const { placeholder = '' } = Astro.props;
+import { useI18n } from '../i18n/routes.js';
+const { t } = useI18n(Astro.url);
 ---
-<label>Texto <textarea id="input" rows="5" placeholder={placeholder}></textarea></label>
+<label>{t("Texto")} <textarea id="input" rows="5" placeholder={placeholder || t('Escribe aquí…')}></textarea></label>
 <slot />
-<label>Resultado <textarea id="output" rows="5" readonly></textarea></label>
+<label>{t("Resultado")} <textarea id="output" rows="5" readonly></textarea></label>
 <CopyButton target="#output" />

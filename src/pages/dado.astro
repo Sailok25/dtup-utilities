@@ -1,22 +1,25 @@
 ---
 import ToolLayout from '../layouts/ToolLayout.astro';
+import { useI18n } from '../i18n/routes.js';
+const { t } = useI18n(Astro.url);
 ---
 <ToolLayout slug="dado">
-<div class="grid two"><label>Cantidad de dados <input id="n" type="number" min="1" max="100" value="2" /></label>
-<label>Caras <select id="sides">{[4, 6, 8, 10, 12, 20, 100].map((s) => <option selected={s === 6}>{s}</option>)}<option value="x">Otra…</option></select></label></div>
-<label id="custom-box" hidden>Número de caras <input id="custom" type="number" min="2" max="1000000" value="30" /></label>
-<button id="go" class="btn primary">Tirar</button>
+<div class="grid two"><label>{t("Cantidad de dados")} <input id="n" type="number" min="1" max="100" value="2" /></label>
+<label>{t("Caras")} <select id="sides">{[4, 6, 8, 10, 12, 20, 100].map((s) => <option selected={s === 6}>{s}</option>)}<option value="x">{t("Otra…")}</option></select></label></div>
+<label id="custom-box" hidden>{t("Número de caras")} <input id="custom" type="number" min="2" max="1000000" value="30" /></label>
+<button id="go" class="btn primary">{t("Tirar")}</button>
 <output id="result" class="result"></output>
 <ul id="history" class="muted"></ul>
 </ToolLayout>
 <script>
+import { t } from '../i18n/client.js';
 import { randomInt } from '../scripts/random.js';
 import { $, on } from '../scripts/ui.js';
 on('#sides', () => ($('#custom-box').hidden = $('#sides').value !== 'x'));
 on('#go', () => {
   const n = Math.min(100, Math.max(1, Math.floor(Number($('#n').value)) || 1));
   const sides = Math.floor(Number($('#sides').value === 'x' ? $('#custom').value : $('#sides').value));
-  if (!(sides >= 2 && sides <= 1000000)) return ($('#result').textContent = 'Pon entre 2 y 1000000 caras');
+  if (!(sides >= 2 && sides <= 1000000)) return ($('#result').textContent = t('Pon entre 2 y 1000000 caras'));
   const rolls = Array.from({ length: n }, () => randomInt(sides) + 1);
   const text = `${rolls.join(' + ')}${n > 1 ? ' = ' + rolls.reduce((a, b) => a + b) : ''}`;
   $('#result').textContent = text;

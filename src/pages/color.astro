@@ -1,8 +1,10 @@
 ---
 import ToolLayout from '../layouts/ToolLayout.astro';
+import { useI18n } from '../i18n/routes.js';
+const { t } = useI18n(Astro.url);
 ---
 <ToolLayout slug="color">
-<label>Elige un color <input id="base" type="color" value="#3b82f6" /></label>
+<label>{t("Elige un color")} <input id="base" type="color" value="#3b82f6" /></label>
 <div id="list" class="grid three"></div>
 </ToolLayout>
 <script>

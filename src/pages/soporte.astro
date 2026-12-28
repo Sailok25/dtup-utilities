@@ -2,65 +2,68 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { categories, toolsIn, url } from '../data/site.js';
 import { EMAIL } from '../data/contact.js';
+const { lang, t, to } = useI18n(Astro.url);
 
-const options = Object.fromEntries(categories.map((c) => [c.name, toolsIn(c.id).map((t) => t.name)]));
+const options = Object.fromEntries(categories.map((c) => [t(c.name), toolsIn(c.id).map((x) => t(x.name))]));
 const faqs = [
   ['No puedo copiar un resultado', 'Permite el acceso al portapapeles o copia el texto a mano.'],
   ['El conversor de monedas no carga', 'Comprueba tu conexión e inténtalo más tarde.'],
   ['Han desaparecido mis marcas o récords', 'Se guardan solo en tu navegador y se pierden al borrar sus datos.'],
   ['¿Se suben mis archivos?', 'No. Las herramientas procesan los archivos en tu navegador.'],
 ];
+import { useI18n } from '../i18n/routes.js';
 ---
-<BaseLayout title="Soporte y contacto" description="Informa de un fallo, envía una consulta o resuelve tus dudas sobre las herramientas de DTUP.">
+<BaseLayout title={t("Soporte y contacto")} description={t("Informa de un fallo, envía una consulta o resuelve tus dudas sobre las herramientas de DTUP.")}>
   <div class="support-page">
-    <h1>Soporte</h1>
-    <p class="muted lead">Contacta con nosotros o encuentra una respuesta rápida.</p>
+    <h1>{t("Soporte")}</h1>
+    <p class="muted lead">{t("Contacta con nosotros o encuentra una respuesta rápida.")}</p>
     <div class="support">
       <section>
-        <h2>Preguntas frecuentes</h2>
-        {faqs.map(([q, a]) => <div class="faq"><h3>{q}</h3><p class="muted">{a}</p></div>)}
+        <h2>{t("Preguntas frecuentes")}</h2>
+        {faqs.map(([q, a]) => <div class="faq"><h3>{t(q)}</h3><p class="muted">{t(a)}</p></div>)}
         <div class="faq">
-          <h3>Privacidad</h3>
-          <p class="muted">Lee nuestra <a class="link" href={url('privacidad/')}>política de privacidad</a>.</p>
+          <h3>{t("Privacidad")}</h3>
+          <p class="muted">{t("Lee nuestra")} <a class="link" href={to('privacidad/')}>{t("política de privacidad")}</a>.</p>
         </div>
       </section>
 
       <form id="form" class="card" data-email={EMAIL} data-tools={JSON.stringify(options)}>
-        <h2>Contáctanos</h2>
-        <p class="muted">Cuéntanos qué falla o qué duda tienes.</p>
-        <label>Nombre <input name="Nombre" type="text" required maxlength="80" autocomplete="name" /></label>
-        <label>Email <input name="email" type="email" required autocomplete="email" /></label>
-        <label>Motivo
+        <h2>{t("Contáctanos")}</h2>
+        <p class="muted">{t("Cuéntanos qué falla o qué duda tienes.")}</p>
+        <label>{t("Nombre")} <input name="Nombre" type="text" required maxlength="80" autocomplete="name" /></label>
+        <label>{t("Email")} <input name="email" type="email" required autocomplete="email" /></label>
+        <label>{t("Motivo")}
           <select id="reason" name="Motivo" required>
-            <option value="">Selecciona…</option>
-            <option value="Fallo">Un servicio falla</option>
-            <option value="Consulta">Consulta</option>
+            <option value="">{t("Selecciona…")}</option>
+            <option value="Fallo">{t("Un servicio falla")}</option>
+            <option value="Consulta">{t("Consulta")}</option>
           </select>
         </label>
-        <label>Categoría
+        <label>{t("Categoría")}
           <select id="category" name="Categoría">
-            <option value="">Selecciona…</option>
-            {categories.map((c) => <option>{c.name}</option>)}
+            <option value="">{t("Selecciona…")}</option>
+            {categories.map((c) => <option>{t(c.name)}</option>)}
           </select>
         </label>
-        <label>Herramienta <select id="tool" name="Herramienta" disabled><option value="">Elige antes una categoría</option></select></label>
-        <label>Mensaje <textarea name="Mensaje" rows="6" required maxlength="3000" placeholder="Describe el problema o la consulta. No incluyas contraseñas."></textarea></label>
+        <label>{t("Herramienta")} <select id="tool" name="Herramienta" disabled><option value="">{t("Elige antes una categoría")}</option></select></label>
+        <label>{t("Mensaje")} <textarea name="Mensaje" rows="6" required maxlength="3000" placeholder={t("Describe el problema o la consulta. No incluyas contraseñas.")}></textarea></label>
         <input type="text" name="_honey" tabindex="-1" autocomplete="off" hidden />
-        <p class="muted">El mensaje se envía a través de FormSubmit.</p>
-        <button id="send" class="btn primary">Enviar mensaje</button>
+        <p class="muted">{t("El mensaje se envía a través de FormSubmit.")}</p>
+        <button id="send" class="btn primary">{t("Enviar mensaje")}</button>
         <p id="status" role="status"></p>
       </form>
     </div>
   </div>
 </BaseLayout>
 <script>
+import { t, lang } from '../i18n/client.js';
   import { $, on } from '../scripts/ui.js';
   const form = $('#form');
   const tools = JSON.parse(form.dataset.tools);
 
   function fillTools() {
     const list = tools[$('#category').value] ?? [];
-    const first = list.length ? 'Selecciona…' : 'Elige antes una categoría';
+    const first = list.length ? t('Selecciona…') : t('Elige antes una categoría');
     $('#tool').replaceChildren(new Option(first, ''), ...list.map((t) => new Option(t)));
     $('#tool').disabled = !list.length;
   }
@@ -73,9 +76,10 @@ const faqs = [
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const data = Object.fromEntries(new FormData(form));
+    data.Idioma = lang;
     data._subject = `[DTUP] ${data.Motivo}: ${data['Herramienta'] || 'General'}`;
     $('#send').disabled = true;
-    $('#status').textContent = 'Enviando…';
+    $('#status').textContent = t('Enviando…');
     try {
       const res = await fetch(`https://formsubmit.co/ajax/${form.dataset.email}`, {
         method: 'POST',
@@ -87,9 +91,9 @@ const faqs = [
       form.reset();
       fillTools();
       $('#category').required = $('#tool').required = false;
-      $('#status').textContent = '✓ Mensaje enviado.';
+      $('#status').textContent = t('✓ Mensaje enviado.');
     } catch {
-      $('#status').textContent = `No se pudo enviar. Escribe a ${form.dataset.email}.`;
+      $('#status').textContent = t('No se pudo enviar. Escribe a {email}.', { email: form.dataset.email });
     }
     $('#send').disabled = false;
   });

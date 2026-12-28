@@ -1,18 +1,21 @@
 ---
 import ToolLayout from '../layouts/ToolLayout.astro';
+import { useI18n } from '../i18n/routes.js';
+const { t } = useI18n(Astro.url);
 ---
 <ToolLayout slug="calendario">
-<label>Año <input id="year" type="number" min="1900" max="2100" /></label>
-<p class="muted">Toca un día para marcarlo o anotar. Se guarda en este navegador.</p>
+<label>{t("Año")} <input id="year" type="number" min="1900" max="2100" /></label>
+<p class="muted">{t("Toca un día para marcarlo o anotar. Se guarda en este navegador.")}</p>
 <div id="calendar" class="grid two"></div>
 <div id="editor" class="card" hidden>
 <strong id="day"></strong>
-<label>Anotación <input id="note" maxlength="80" /></label>
-<div class="actions"><button id="ok" class="btn primary">Marcar y guardar</button><button id="remove" class="btn">Quitar marca</button></div>
+<label>{t("Anotación")} <input id="note" maxlength="80" /></label>
+<div class="actions"><button id="ok" class="btn primary">{t("Marcar y guardar")}</button><button id="remove" class="btn">{t("Quitar marca")}</button></div>
 </div>
 <div class="actions"><button class="btn" data-export="pdf">PDF</button><button class="btn" data-export="jpg">JPG</button><button class="btn" data-export="xlsx">Excel</button></div>
 </ToolLayout>
 <script>
+import { t, locale } from '../i18n/client.js';
 import { $, on, load, save, download } from '../scripts/ui.js';
 import { MONTHS, monthCells, drawCalendar, yearDays } from '../scripts/calendar.js';
 const marks = load('calendario', {});
@@ -23,21 +26,21 @@ function render() {
     box.className = 'card';
     const grid = document.createElement('div');
     grid.className = 'month';
-    for (const d of 'LMXJVSD') grid.append(Object.assign(document.createElement('small'), { textContent: d }));
+    for (const d of t('LMXJVSD')) grid.append(Object.assign(document.createElement('small'), { textContent: d }));
     for (const day of monthCells(year, m)) {
       if (!day) { grid.append(document.createElement('span')); continue; }
       const b = Object.assign(document.createElement('button'), { textContent: day.day, title: marks[day.iso] ?? '' });
       if (day.iso in marks) b.className = 'marked';
       b.addEventListener('click', () => {
         selected = day.iso;
-        $('#day').textContent = `${day.day} de ${name.toLowerCase()} de ${year}`;
+        $('#day').textContent = new Date(`${day.iso}T12:00`).toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' });
         $('#note').value = marks[selected] ?? '';
         $('#editor').hidden = false;
         $('#note').focus();
       });
       grid.append(b);
     }
-    box.append(Object.assign(document.createElement('strong'), { textContent: name }), grid);
+    box.append(Object.assign(document.createElement('strong'), { textContent: t(name) }), grid);
     return box;
   }));
 }
@@ -62,9 +65,9 @@ on('[data-export]', async (e) => {
   const { default: ExcelJS } = await import('exceljs');
   const book = new ExcelJS.Workbook();
   const sheet = book.addWorksheet(String(year));
-  sheet.columns = [{ header: 'Fecha', width: 14 }, { header: 'Día', width: 14 }, { header: 'Marcado', width: 10 }, { header: 'Anotación', width: 50 }];
+  sheet.columns = [{ header: t('Fecha'), width: 14 }, { header: t('Día'), width: 14 }, { header: t('Marcado'), width: 10 }, { header: t('Anotación'), width: 50 }];
   sheet.getRow(1).font = { bold: true };
-  for (const d of yearDays(year)) sheet.addRow([d.iso, d.weekday, d.iso in marks ? 'Sí' : '', marks[d.iso] ?? '']);
+  for (const d of yearDays(year)) sheet.addRow([d.iso, d.weekday, d.iso in marks ? t('Sí') : '', marks[d.iso] ?? '']);
   download(name, new Blob([await book.xlsx.writeBuffer()]));
 }, 'click');
 render();

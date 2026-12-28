@@ -1,0 +1,10 @@
+---
+import CategoryView from '../../views/CategoryView.astro';
+import { categories } from '../../data/site.js';
+import { PATHS } from '../../i18n/routes.js';
+
+export function getStaticPaths() {
+  return categories.map((c) => ({ params: { category: PATHS[`${c.id}/`].slice(0, -1) }, props: { category: c } }));
+}
+---
+<CategoryView category={Astro.props.category} />

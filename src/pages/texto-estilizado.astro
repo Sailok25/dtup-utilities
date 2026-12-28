@@ -1,16 +1,19 @@
 ---
 import ToolLayout from '../layouts/ToolLayout.astro';
 import InfoBox from '../components/InfoBox.astro';
+import { useI18n } from '../i18n/routes.js';
+const { t } = useI18n(Astro.url);
 ---
 <ToolLayout slug="texto-estilizado">
-<label>Tu texto <input id="input" value="Hola mundo" /></label>
+<label>{t("Tu texto")} <input id="input" value={t("Hola mundo")} /></label>
 <div id="list" class="grid two"></div>
-<InfoBox slot="info" title="Ojo">Los estilos usan caracteres Unicode. Algunas apps no los muestran y los lectores de pantalla los leen mal. Las tildes y la ñ pueden quedar sin estilo.</InfoBox>
+<InfoBox slot="info" title={t("Ojo")}>{t("Los estilos usan caracteres Unicode. Algunas apps no los muestran y los lectores de pantalla los leen mal. Las tildes y la ñ pueden quedar sin estilo.")}</InfoBox>
 </ToolLayout>
 <script>
+import { t } from '../i18n/client.js';
 import { $, on, rows } from '../scripts/ui.js';
 import { styles } from '../scripts/text.js';
-const update = () => rows('#list', styles($('#input').value));
+const update = () => rows('#list', styles($('#input').value).map(([n, v]) => [t(n), v]));
 on('#input', update);
 update();
 </script>

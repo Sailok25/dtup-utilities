@@ -1,11 +1,13 @@
 ---
 import ToolLayout from '../layouts/ToolLayout.astro';
 import CopyButton from '../components/CopyButton.astro';
+import { useI18n } from '../i18n/routes.js';
+const { t } = useI18n(Astro.url);
 ---
 <ToolLayout slug="lorem">
-<div class="grid two"><label>Cantidad <input id="n" type="number" min="1" max="5000" value="3" /></label>
-<label>Tipo <select id="type"><option value="p">Párrafos</option><option value="s">Frases</option><option value="w">Palabras</option><option value="c">Caracteres</option></select></label></div>
-<button id="go" class="btn primary">Generar</button>
+<div class="grid two"><label>{t("Cantidad")} <input id="n" type="number" min="1" max="5000" value="3" /></label>
+<label>{t("Tipo")} <select id="type"><option value="p">{t("Párrafos")}</option><option value="s">{t("Frases")}</option><option value="w">{t("Palabras")}</option><option value="c">{t("Caracteres")}</option></select></label></div>
+<button id="go" class="btn primary">{t("Generar")}</button>
 <textarea id="output" rows="10" readonly></textarea>
 <CopyButton target="#output" />
 </ToolLayout>

@@ -1,9 +1,11 @@
 ---
 import ToolLayout from '../layouts/ToolLayout.astro';
 import CopyButton from '../components/CopyButton.astro';
+import { useI18n } from '../i18n/routes.js';
+const { t } = useI18n(Astro.url);
 ---
 <ToolLayout slug="hashtags">
-<label>Palabras clave (separadas por comas) <input id="input" placeholder="viajes, playa, verano" /></label>
+<label>{t("Palabras clave (separadas por comas)")} <input id="input" placeholder={t("viajes, playa, verano")} /></label>
 <textarea id="output" rows="6" readonly></textarea>
 <CopyButton target="#output" />
 </ToolLayout>

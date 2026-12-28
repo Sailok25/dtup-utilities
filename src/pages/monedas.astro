@@ -3,11 +3,13 @@ import ToolLayout from '../layouts/ToolLayout.astro';
 import CurrencyConverter from '../components/CurrencyConverter.astro';
 import { PAIRS, NAMES } from '../data/pairs.js';
 import { url } from '../data/site.js';
+import { useI18n } from '../i18n/routes.js';
+const { t, to } = useI18n(Astro.url);
 ---
 <ToolLayout slug="monedas">
   <CurrencyConverter />
   <Fragment slot="extra">
-    <h2>Conversiones populares</h2>
-    <ul>{PAIRS.map((p) => <li><a href={url(`divisas/${p.slug}/`)}>De {NAMES[p.from]} a {NAMES[p.to]} ({p.from} a {p.to})</a></li>)}</ul>
+    <h2>{t("Conversiones populares")}</h2>
+    <ul>{PAIRS.map((p) => <li><a href={to(`divisas/${p.slug}/`)}>{t(NAMES[p.from])} → {t(NAMES[p.to])} ({p.from} → {p.to})</a></li>)}</ul>
   </Fragment>
 </ToolLayout>

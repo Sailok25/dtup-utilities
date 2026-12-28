@@ -1,16 +1,19 @@
 ---
 import ToolLayout from '../layouts/ToolLayout.astro';
+import { useI18n } from '../i18n/routes.js';
+const { t } = useI18n(Astro.url);
 ---
 <ToolLayout slug="cps">
-<label>Duración <select id="time"><option>1</option><option selected>5</option><option>10</option><option>30</option></select> segundos</label>
-<button id="pad" class="btn pad">Haz clic para empezar</button>
+<label>{t("Duración")} <select id="time"><option>1</option><option selected>5</option><option>10</option><option>30</option></select> {t("segundos")}</label>
+<button id="pad" class="btn pad">{t("Haz clic para empezar")}</button>
 <p id="record" class="muted"></p>
 </ToolLayout>
 <script>
+import { t } from '../i18n/client.js';
 import { $, on, load, save } from '../scripts/ui.js';
 let clicks = 0, running = false, locked = false;
 const key = () => `cps-${$('#time').value}`;
-const show = () => ($('#record').textContent = `Récord (${$('#time').value} s): ${load(key(), 0).toFixed(2)} CPS`);
+const show = () => ($('#record').textContent = t('Récord ({s} s): {v} CPS', { s: $('#time').value, v: load(key(), 0).toFixed(2) }));
 on('#time', show);
 $('#pad').addEventListener('pointerdown', () => {
   if (locked) return;
@@ -20,7 +23,7 @@ $('#pad').addEventListener('pointerdown', () => {
     setTimeout(() => {
       running = false; locked = true; $('#time').disabled = false;
       const cps = clicks / secs;
-      $('#pad').textContent = `${cps.toFixed(2)} CPS (${clicks} clics)`;
+      $('#pad').textContent = t('{v} CPS ({n} clics)', { v: cps.toFixed(2), n: clicks });
       if (cps > load(key(), 0)) save(key(), cps);
       show();
       setTimeout(() => (locked = false), 1500);

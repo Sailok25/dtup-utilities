@@ -1,18 +1,21 @@
 ---
 import ToolLayout from '../layouts/ToolLayout.astro';
+import { useI18n } from '../i18n/routes.js';
+const { t } = useI18n(Astro.url);
 ---
 <ToolLayout slug="comparador">
-<div class="grid two"><label>Original <textarea id="a" rows="6"></textarea></label><label>Modificado <textarea id="b" rows="6"></textarea></label></div>
+<div class="grid two"><label>{t("Original")} <textarea id="a" rows="6"></textarea></label><label>{t("Modificado")} <textarea id="b" rows="6"></textarea></label></div>
 <p id="summary" class="muted"></p>
 <div id="out" class="result diff"></div>
 </ToolLayout>
 <script>
+import { t } from '../i18n/client.js';
 import { $, on } from '../scripts/ui.js';
 import { diff } from '../scripts/text.js';
 on('#a, #b', () => {
   const parts = diff($('#a').value, $('#b').value);
-  if (!parts) return ($('#summary').textContent = 'Textos demasiado largos.');
-  $('#summary').textContent = `Añadidas: ${parts.filter((p) => p[0] === 'ins').length} · Eliminadas: ${parts.filter((p) => p[0] === 'del').length}`;
+  if (!parts) return ($('#summary').textContent = t('Textos demasiado largos.'));
+  $('#summary').textContent = t('Añadidas: {a} · Eliminadas: {b}', { a: parts.filter((p) => p[0] === 'ins').length, b: parts.filter((p) => p[0] === 'del').length });
   $('#out').replaceChildren(...parts.flatMap(([type, word]) => {
     const el = document.createElement(type === 'same' ? 'span' : type);
     el.textContent = word;

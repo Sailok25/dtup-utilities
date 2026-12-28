@@ -1,21 +1,24 @@
 ---
 import ToolLayout from '../layouts/ToolLayout.astro';
+import { useI18n } from '../i18n/routes.js';
+const { t } = useI18n(Astro.url);
 ---
 <ToolLayout slug="porcentajes">
-<div class="grid two"><label>Valor A <input id="a" type="number" value="20" /></label><label>Valor B <input id="b" type="number" value="150" /></label></div>
+<div class="grid two"><label>{t("Valor A")} <input id="a" type="number" value="20" /></label><label>{t("Valor B")} <input id="b" type="number" value="150" /></label></div>
 <div id="list" class="grid two"></div>
 </ToolLayout>
 <script>
+import { t, locale } from '../i18n/client.js';
 import { $, on, rows } from '../scripts/ui.js';
-const f = (n) => (Number.isFinite(n) ? n.toLocaleString('es-ES', { maximumFractionDigits: 4 }) : '—');
+const f = (n) => (Number.isFinite(n) ? n.toLocaleString(locale, { maximumFractionDigits: 4 }) : '—');
 function update() {
   const a = Number($('#a').value), b = Number($('#b').value);
   rows('#list', [
-    [`El ${a}% de ${b}`, f(a * b / 100)],
-    [`Qué % es ${a} de ${b}`, f(a / b * 100) + ' %'],
-    [`${b} con ${a}% de descuento`, f(b * (1 - a / 100))],
-    [`${b} con ${a}% de incremento`, f(b * (1 + a / 100))],
-    [`Cambio de ${a} a ${b}`, f((b - a) / Math.abs(a) * 100) + ' %'],
+    [t('El {a}% de {b}', { a, b }), f(a * b / 100)],
+    [t('Qué % es {a} de {b}', { a, b }), f(a / b * 100) + ' %'],
+    [t('{b} con {a}% de descuento', { a, b }), f(b * (1 - a / 100))],
+    [t('{b} con {a}% de incremento', { a, b }), f(b * (1 + a / 100))],
+    [t('Cambio de {a} a {b}', { a, b }), f((b - a) / Math.abs(a) * 100) + ' %'],
   ]);
 }
 on('#a, #b', update);

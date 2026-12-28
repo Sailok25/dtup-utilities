@@ -6,25 +6,27 @@ import { SITE, categories, toolsIn, url } from '../data/site.js';
 
 // Herramientas visibles por categoría en la portada.
 const LIMIT = 4;
+import { useI18n } from '../i18n/routes.js';
+const { lang, t, to } = useI18n(Astro.url);
 ---
 <BaseLayout
-  title="Herramientas online gratis: generadores y conversores"
-  description="Generador de contraseñas, conversor de monedas, códigos QR, contador de texto y más utilidades gratis y sin registro."
-  schema={{ '@type': 'WebSite', name: SITE.name, inLanguage: 'es' }}
+  title={t("Herramientas online gratis: generadores y conversores")}
+  description={t("Generador de contraseñas, conversor de monedas, códigos QR, contador de texto y más utilidades gratis y sin registro.")}
+  schema={{ '@type': 'WebSite', name: SITE.name, inLanguage: lang }}
 >
   <section class="hero">
-    <h1>Todas tus utilidades web<br />en un solo lugar</h1>
-    <p class="muted">{SITE.tagline}</p>
-    <input id="search" class="search" type="search" placeholder="Buscar herramienta…" aria-label="Buscar herramienta" />
-    <p id="empty" class="muted" hidden>No hay herramientas con ese nombre.</p>
+    <h1>{t('Todas tus utilidades web')}<br />{t('en un solo lugar')}</h1>
+    <p class="muted">{t(SITE.tagline)}</p>
+    <input id="search" class="search" type="search" placeholder={t("Buscar herramienta…")} aria-label={t("Buscar herramienta")} />
+    <p id="empty" class="muted" hidden>{t("No hay herramientas con ese nombre.")}</p>
   </section>
   <div class="grid auto">
     {categories.map((c) => (
       <section class="card category" id={c.id}>
-        <h2><Icon name={c.icon} /> {c.name}</h2>
+        <h2><Icon name={c.icon} /> {t(c.name)}</h2>
         {toolsIn(c.id).map((t, i) => <ToolCard tool={t} extra={i >= LIMIT} />)}
         {toolsIn(c.id).length > LIMIT && (
-          <a class="btn more" href={url(`${c.id}/`)}>Ver más ({toolsIn(c.id).length - LIMIT})</a>
+          <a class="btn more" href={to(`${c.id}/`)}>{t('Ver más')} ({toolsIn(c.id).length - LIMIT})</a>
         )}
       </section>
     ))}

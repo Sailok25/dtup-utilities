@@ -1,19 +1,22 @@
 ---
 import ToolLayout from '../layouts/ToolLayout.astro';
 import InfoBox from '../components/InfoBox.astro';
+import { useI18n } from '../i18n/routes.js';
+const { t } = useI18n(Astro.url);
 ---
 <ToolLayout slug="timestamps-discord">
   <div class="grid three">
-    <label>Fecha <input id="date" type="date" /></label>
-    <label>Hora <input id="time" type="time" /></label>
-    <label>Zona horaria <select id="zone"></select></label>
+    <label>{t("Fecha")} <input id="date" type="date" /></label>
+    <label>{t("Hora")} <input id="time" type="time" /></label>
+    <label>{t("Zona horaria")} <select id="zone"></select></label>
   </div>
-  <button id="now" class="btn">Usar fecha y hora actual</button>
+  <button id="now" class="btn">{t("Usar fecha y hora actual")}</button>
   <div id="formats" class="grid two"></div>
-  <InfoBox slot="info" title="❓ ¿Cómo funciona?">Discord muestra cada código en la hora local de quien lo lee.</InfoBox>
-  <InfoBox slot="info" title="💡 ¿Cómo usarlo?">Elige fecha y hora, copia un código y pégalo en tu mensaje.</InfoBox>
+  <InfoBox slot="info" title={t("❓ ¿Cómo funciona?")}>{t("Discord muestra cada código en la hora local de quien lo lee.")}</InfoBox>
+  <InfoBox slot="info" title={t("💡 ¿Cómo usarlo?")}>{t("Elige fecha y hora, copia un código y pégalo en tu mensaje.")}</InfoBox>
 </ToolLayout>
 <script>
+import { t } from '../i18n/client.js';
   import { toUnix } from '../scripts/time.js';
   import { copy } from '../scripts/clipboard.js';
   const $ = (s) => document.querySelector(s);
@@ -21,7 +24,7 @@ import InfoBox from '../components/InfoBox.astro';
   const zones = [...new Set([local, 'UTC', ...Intl.supportedValuesOf('timeZone')])];
   $('#zone').append(...zones.map((z) => new Option(z, z)));
 
-  const formats = { d: 'Fecha corta', D: 'Fecha larga', t: 'Hora corta', T: 'Hora con segundos', f: 'Fecha y hora', F: 'Fecha y hora larga', R: 'Tiempo relativo' };
+  const formats = { d: t('Fecha corta'), D: t('Fecha larga'), t: t('Hora corta'), T: t('Hora con segundos'), f: t('Fecha y hora'), F: t('Fecha y hora larga'), R: t('Tiempo relativo') };
 
   function update() {
     const { value: date } = $('#date');
@@ -38,7 +41,7 @@ import InfoBox from '../components/InfoBox.astro';
       pre.textContent = code;
       const button = document.createElement('button');
       button.className = 'btn';
-      button.textContent = 'Copiar';
+      button.textContent = t('Copiar');
       button.addEventListener('click', () => copy(code, button));
       box.append(title, pre, button);
       return box;

@@ -1,13 +1,16 @@
 ---
 import ToolLayout from '../layouts/ToolLayout.astro';
+import { useI18n } from '../i18n/routes.js';
+const { t } = useI18n(Astro.url);
 ---
 <ToolLayout slug="unidades">
-<label>Magnitud <select id="kind"></select></label>
-<label>Valor <input id="value" type="number" value="1" /></label>
-<div class="grid two"><label>De <select id="from"></select></label><label>A <select id="to"></select></label></div>
+<label>{t("Magnitud")} <select id="kind"></select></label>
+<label>{t("Valor")} <input id="value" type="number" value="1" /></label>
+<div class="grid two"><label>{t("De")} <select id="from"></select></label><label>{t("A")} <select id="to"></select></label></div>
 <output id="result" class="result"></output>
 </ToolLayout>
 <script>
+import { t, locale } from '../i18n/client.js';
 import { $, on } from '../scripts/ui.js';
 // Factor respecto a la unidad base de cada magnitud.
 const U = {
@@ -20,11 +23,11 @@ const U = {
 };
 const toC = { '°C': (v) => v, '°F': (v) => (v - 32) / 1.8, K: (v) => v - 273.15 };
 const fromC = { '°C': (v) => v, '°F': (v) => v * 1.8 + 32, K: (v) => v + 273.15 };
-const fill = (id, list) => $(id).replaceChildren(...list.map((x) => new Option(x)));
+const fill = (id, list) => $(id).replaceChildren(...list.map((x) => new Option(t(x), x)));
 function convert() {
   const k = $('#kind').value, v = Number($('#value').value), a = $('#from').value, b = $('#to').value;
   const r = k === 'Temperatura' ? fromC[b](toC[a](v)) : v * U[k][a] / U[k][b];
-  $('#result').textContent = `${Number(r.toPrecision(10)).toLocaleString('es-ES', { maximumFractionDigits: 10 })} ${b}`;
+  $('#result').textContent = `${Number(r.toPrecision(10)).toLocaleString(locale, { maximumFractionDigits: 10 })} ${t(b)}`;
 }
 function units() {
   const list = Object.keys(U[$('#kind').value]);

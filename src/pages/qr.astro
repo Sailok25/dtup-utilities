@@ -1,15 +1,18 @@
 ---
 import ToolLayout from '../layouts/ToolLayout.astro';
+import { useI18n } from '../i18n/routes.js';
+const { t } = useI18n(Astro.url);
 ---
 <ToolLayout slug="qr">
-<label>Tipo <select id="type"><option value="text">Texto o enlace</option><option value="wifi">Wi-Fi</option></select></label>
-<label id="text-box">Contenido <textarea id="text" rows="3">https://example.com</textarea></label>
-<div id="wifi-box" class="grid" hidden><label>Nombre de la red <input id="ssid" /></label><label>Contraseña (vacía si es abierta) <input id="pass" /></label></div>
+<label>{t("Tipo")} <select id="type"><option value="text">{t("Texto o enlace")}</option><option value="wifi">{t("Wi-Fi")}</option></select></label>
+<label id="text-box">{t("Contenido")} <textarea id="text" rows="3">https://example.com</textarea></label>
+<div id="wifi-box" class="grid" hidden><label>{t("Nombre de la red")} <input id="ssid" /></label><label>{t("Contraseña (vacía si es abierta)")} <input id="pass" /></label></div>
 <div class="center"><canvas id="canvas"></canvas></div>
 <p id="error" class="muted"></p>
-<div class="actions"><button id="png" class="btn primary">Descargar PNG</button><button id="svg" class="btn">Descargar SVG</button></div>
+<div class="actions"><button id="png" class="btn primary">{t("Descargar PNG")}</button><button id="svg" class="btn">{t("Descargar SVG")}</button></div>
 </ToolLayout>
 <script>
+import { t } from '../i18n/client.js';
 import QRCode from 'qrcode';
 import { $, on, download } from '../scripts/ui.js';
 const esc = (s) => s.replace(/([\\;,:"])/g, '\\$1');
@@ -23,7 +26,7 @@ async function update() {
   if (value) try { await QRCode.toCanvas($('#canvas'), value, { width: 280, margin: 2 }); ok = true; } catch {}
   $('#canvas').hidden = !ok;
   $('#png').disabled = $('#svg').disabled = !ok;
-  $('#error').textContent = ok ? '' : 'Escribe un contenido (no demasiado largo).';
+  $('#error').textContent = ok ? '' : t('Escribe un contenido (no demasiado largo).');
 }
 on('#type, #text, #ssid, #pass', update);
 on('#png', () => $('#canvas').toBlob((b) => download('qr.png', b)), 'click');

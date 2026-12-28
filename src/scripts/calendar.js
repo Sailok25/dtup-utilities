@@ -1,3 +1,4 @@
+import { t, locale } from '../i18n/client.js';
 export const MONTHS = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
 const iso = (y, m, d) => `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
 
@@ -9,7 +10,7 @@ export function monthCells(year, month) {
 }
 
 export const yearDays = (year) => MONTHS.flatMap((_, m) => monthCells(year, m).filter(Boolean)
-  .map((d) => ({ ...d, weekday: new Date(year, m, d.day).toLocaleDateString('es-ES', { weekday: 'long' }) })));
+  .map((d) => ({ ...d, weekday: new Date(year, m, d.day).toLocaleDateString(locale, { weekday: 'long' }) })));
 
 // Imagen del año con las anotaciones debajo (para JPG y PDF).
 export function drawCalendar(year, marks) {
@@ -25,9 +26,9 @@ export function drawCalendar(year, marks) {
     const x = 40 + (m % 3) * 390, y = 120 + Math.floor(m / 3) * 250;
     c.fillStyle = '#111';
     c.font = 'bold 22px sans-serif';
-    c.fillText(name, x, y);
+    c.fillText(t(name), x, y);
     c.font = '16px sans-serif';
-    [...'LMXJVSD'].forEach((d, i) => c.fillText(d, x + i * 48, y + 30));
+    [...t('LMXJVSD')].forEach((d, i) => c.fillText(d, x + i * 48, y + 30));
     monthCells(year, m).forEach((day, i) => {
       if (!day) return;
       const dx = x + (i % 7) * 48, dy = y + 60 + Math.floor(i / 7) * 28;

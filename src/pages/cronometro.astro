@@ -1,17 +1,20 @@
 ---
 import ToolLayout from '../layouts/ToolLayout.astro';
+import { useI18n } from '../i18n/routes.js';
+const { t } = useI18n(Astro.url);
 ---
 <ToolLayout slug="cronometro">
-<h2>Cronómetro</h2>
+<h2>{t("Cronómetro")}</h2>
 <output id="watch" class="result big">00:00.00</output>
-<div class="actions"><button id="start" class="btn primary">Iniciar</button><button id="lap" class="btn">Vuelta</button><button id="reset" class="btn">Reiniciar</button></div>
+<div class="actions"><button id="start" class="btn primary">{t("Iniciar")}</button><button id="lap" class="btn">{t("Vuelta")}</button><button id="reset" class="btn">{t("Reiniciar")}</button></div>
 <ol id="laps"></ol>
-<h2>Cuenta atrás</h2>
-<div class="grid two"><label>Minutos <input id="min" type="number" min="0" value="1" /></label><label>Segundos <input id="sec" type="number" min="0" max="59" value="0" /></label></div>
+<h2>{t("Cuenta atrás")}</h2>
+<div class="grid two"><label>{t("Minutos")} <input id="min" type="number" min="0" value="1" /></label><label>{t("Segundos")} <input id="sec" type="number" min="0" max="59" value="0" /></label></div>
 <output id="countdown" class="result big">01:00.00</output>
-<div class="actions"><button id="go" class="btn primary">Empezar</button><button id="cancel" class="btn">Cancelar</button></div>
+<div class="actions"><button id="go" class="btn primary">{t("Empezar")}</button><button id="cancel" class="btn">{t("Cancelar")}</button></div>
 </ToolLayout>
 <script>
+import { t } from '../i18n/client.js';
 import { $, on } from '../scripts/ui.js';
 const format = (ms) => {
   const c = Math.floor(ms / 10);
@@ -24,14 +27,14 @@ const length = () => Math.max(0, Number($('#min').value) * 60 + Number($('#sec')
 on('#start', () => {
   if (since === null) since = performance.now();
   else { total = elapsed(); since = null; }
-  $('#start').textContent = since === null ? 'Iniciar' : 'Pausar';
+  $('#start').textContent = since === null ? t('Iniciar') : t('Pausar');
 }, 'click');
 on('#lap', () => {
   const li = document.createElement('li');
   li.textContent = format(elapsed());
   $('#laps').append(li);
 }, 'click');
-on('#reset', () => { total = 0; since = null; $('#start').textContent = 'Iniciar'; $('#laps').replaceChildren(); }, 'click');
+on('#reset', () => { total = 0; since = null; $('#start').textContent = t('Iniciar'); $('#laps').replaceChildren(); }, 'click');
 on('#go', () => { audio ??= new AudioContext(); end = Date.now() + length(); }, 'click');
 on('#cancel', () => { end = null; $('#countdown').textContent = format(length()); }, 'click');
 on('#min, #sec', () => { if (end === null) $('#countdown').textContent = format(length()); });
@@ -45,7 +48,7 @@ setInterval(() => {
   $('#watch').textContent = format(elapsed());
   if (end === null) return;
   const left = end - Date.now();
-  $('#countdown').textContent = left > 0 ? format(left) : '¡Tiempo!';
+  $('#countdown').textContent = left > 0 ? format(left) : t('¡Tiempo!');
   if (left <= 0) { end = null; beep(); }
 }, 50);
 </script>

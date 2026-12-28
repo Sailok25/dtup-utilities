@@ -1,3 +1,4 @@
+import { t } from '../i18n/client.js';
 // Ayudas comunes para todas las herramientas.
 export { copy } from './clipboard.js';
 export const $ = (s) => document.querySelector(s);
@@ -34,7 +35,7 @@ export function rows(container, list) {
     code.textContent = value;
     const button = document.createElement('button');
     button.className = 'btn';
-    button.textContent = 'Copiar';
+    button.textContent = t('Copiar');
     button.addEventListener('click', async () => (await import('./clipboard.js')).copy(String(value), button));
     box.append(title, code, button);
     return box;

@@ -1,10 +1,12 @@
 ---
 import ToolLayout from '../layouts/ToolLayout.astro';
+import { useI18n } from '../i18n/routes.js';
+const { t } = useI18n(Astro.url);
 ---
 <ToolLayout slug="paletas">
-<div class="grid two"><label>Color base <input id="base" type="color" value="#ff5257" /></label>
-<label>Armonía <select id="mode"><option value="0,180,30,210,330">Complementarios</option><option value="-60,-30,0,30,60">Análogos</option><option value="mono">Monocromáticos</option><option value="0,120,240,60,180">Tríadas</option></select></label></div>
-<button id="random" class="btn primary">Paleta aleatoria</button>
+<div class="grid two"><label>{t("Color base")} <input id="base" type="color" value="#ff5257" /></label>
+<label>{t("Armonía")} <select id="mode"><option value="0,180,30,210,330">{t("Complementarios")}</option><option value="-60,-30,0,30,60">{t("Análogos")}</option><option value="mono">{t("Monocromáticos")}</option><option value="0,120,240,60,180">{t("Tríadas")}</option></select></label></div>
+<button id="random" class="btn primary">{t("Paleta aleatoria")}</button>
 <div id="palette" class="grid two"></div>
 </ToolLayout>
 <script>
