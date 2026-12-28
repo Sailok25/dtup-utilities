@@ -12,6 +12,14 @@ import { logo } from '../data/logo.js';
       <h2>Categorías</h2>
       <ul class="columns">{categories.map((c) => <li><a href={url(`${c.id}/`)}>{c.name}</a></li>)}</ul>
     </div>
+    <div>
+      <h2>Ayuda y legal</h2>
+      <ul>
+        <li><a href={url('soporte/')}>Soporte</a></li>
+        <li><a href={url('terminos/')}>Términos y servicios</a></li>
+        <li><a href={url('privacidad/')}>Privacidad</a></li>
+      </ul>
+    </div>
   </div>
   <div class="container footer-bottom">
     <span>© 2026 Alba Ayala</span>

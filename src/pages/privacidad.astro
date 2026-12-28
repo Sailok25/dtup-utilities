@@ -1,0 +1,18 @@
+---
+import InfoLayout from '../layouts/InfoLayout.astro';
+import { url } from '../data/site.js';
+---
+<InfoLayout title="Privacidad">
+  <p>Última actualización: 28 de diciembre de 2026. Responsable: Alba Ayala.</p>
+  <h2>Lo que escribes</h2>
+  <p>Los textos, contraseñas, imágenes y archivos se procesan en tu navegador y no se envían a nuestros servidores. El sitio no tiene cuentas, publicidad ni analítica.</p>
+  <h2>Datos guardados en tu dispositivo</h2>
+  <p>El calendario y los récords de clics usan el almacenamiento local del navegador. Puedes borrarlos desde sus ajustes.</p>
+  <h2>Servicios externos</h2>
+  <ul>
+    <li><strong>GitHub Pages</strong> aloja el sitio y puede registrar datos técnicos, como tu dirección IP.</li>
+    <li><strong>Frankfurter</strong> proporciona los tipos de cambio. Al usar el conversor, tu navegador se conecta a su servicio, que recibe tu IP y las divisas consultadas.</li>
+  </ul>
+  <h2>Tus derechos</h2>
+  <p>Puedes pedir acceso, rectificación o supresión de tus datos desde <a href={url('soporte/')}>Soporte</a>, y reclamar ante la Agencia Española de Protección de Datos.</p>
+</InfoLayout>

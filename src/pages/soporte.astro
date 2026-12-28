@@ -1,0 +1,18 @@
+---
+import InfoLayout from '../layouts/InfoLayout.astro';
+import { EMAIL } from '../data/contact.js';
+---
+<InfoLayout title="Soporte">
+  <p>¿Algo no funciona o echas en falta una utilidad?</p>
+  <h2>Contacto</h2>
+  {EMAIL
+    ? <p>Escribe a <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
+    : <p>El correo de soporte estará disponible pronto.</p>}
+  <p>Indica la herramienta, qué hiciste, qué esperabas y qué navegador usas. No envíes contraseñas ni datos sensibles.</p>
+  <h2>Problemas frecuentes</h2>
+  <ul>
+    <li><strong>No se copia:</strong> permite el acceso al portapapeles o copia el texto a mano.</li>
+    <li><strong>No cargan las monedas:</strong> comprueba tu conexión e inténtalo más tarde.</li>
+    <li><strong>Desaparecieron tus marcas o récords:</strong> se guardan solo en tu navegador y se pierden al borrar sus datos.</li>
+  </ul>
+</InfoLayout>
