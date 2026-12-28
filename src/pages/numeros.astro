@@ -1,0 +1,24 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import CopyButton from '../components/CopyButton.astro';
+---
+<ToolLayout slug="numeros">
+<div class="grid three"><label>Mínimo <input id="min" type="number" value="1" /></label><label>Máximo <input id="max" type="number" value="100" /></label><label>Cantidad <input id="n" type="number" min="1" max="1000" value="5" /></label></div>
+<label><input id="unique" type="checkbox" checked /> Sin repetidos</label>
+<button id="go" class="btn primary">Generar</button>
+<output id="output" class="result"></output>
+<CopyButton target="#output" />
+</ToolLayout>
+<script>
+import { randomInt } from '../scripts/random.js';
+import { $, on } from '../scripts/ui.js';
+on('#go', () => {
+  const [min, max, n] = ['#min', '#max', '#n'].map((s) => Math.trunc(Number($(s).value)));
+  const range = max - min + 1, unique = $('#unique').checked;
+  if (!(range >= 1 && range <= 2 ** 32 && n >= 1 && n <= 1000) || (unique && n > range))
+    return ($('#output').textContent = 'Revisa el rango y la cantidad.');
+  const out = unique ? new Set() : [];
+  while ((out.size ?? out.length) < n) out[unique ? 'add' : 'push'](min + randomInt(range));
+  $('#output').textContent = [...out].join(', ');
+}, 'click');
+</script>

@@ -1,0 +1,15 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import TextIO from '../components/TextIO.astro';
+---
+<ToolLayout slug="cesar">
+<TextIO>
+<label>Desplazamiento <input id="shift" type="number" min="1" max="25" value="3" /></label>
+<label>Modo <select id="mode"><option value="1">Cifrar</option><option value="-1">Descifrar</option></select></label>
+</TextIO>
+</ToolLayout>
+<script>
+import { $, on } from '../scripts/ui.js';
+import { caesar } from '../scripts/text.js';
+on('#input, #shift, #mode', () => ($('#output').value = caesar($('#input').value, Math.trunc(Number($('#shift').value)) * Number($('#mode').value))));
+</script>

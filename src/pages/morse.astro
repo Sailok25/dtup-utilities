@@ -1,0 +1,40 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import TextIO from '../components/TextIO.astro';
+---
+<ToolLayout slug="morse">
+<TextIO placeholder="Texto o código Morse">
+<div class="actions"><button id="enc" class="btn primary">Texto → Morse</button><button id="dec" class="btn">Morse → Texto</button></div>
+</TextIO>
+<label>Velocidad: <strong id="wpm-label">15</strong> palabras/min <input id="wpm" type="range" min="5" max="35" value="15" /></label>
+<div class="actions"><button id="play" class="btn primary">Reproducir Morse</button><button id="stop" class="btn">Parar</button></div>
+</ToolLayout>
+<script>
+import { $, on } from '../scripts/ui.js';
+import { toMorse, fromMorse } from '../scripts/text.js';
+on('#enc', () => ($('#output').value = toMorse($('#input').value)), 'click');
+on('#dec', () => ($('#output').value = fromMorse($('#input').value)), 'click');
+on('#wpm', () => ($('#wpm-label').textContent = $('#wpm').value));
+let audio;
+const stop = () => { audio?.close(); audio = null; };
+on('#stop', stop, 'click');
+on('#play', () => {
+  stop();
+  const typed = $('#input').value;
+  const code = /^[.\-\/\s]+$/.test(typed) ? typed : toMorse(typed);
+  audio = new AudioContext();
+  const unit = 1.2 / Number($('#wpm').value);
+  let t = audio.currentTime + 0.05;
+  for (const c of code) {
+    if (c === '.' || c === '-') {
+      const len = c === '.' ? unit : unit * 3;
+      const osc = audio.createOscillator();
+      osc.frequency.value = 600;
+      osc.connect(audio.destination);
+      osc.start(t);
+      osc.stop(t + len);
+      t += len + unit;
+    } else t += c === '/' ? unit * 2 : unit * 2;
+  }
+}, 'click');
+</script>

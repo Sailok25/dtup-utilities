@@ -1,0 +1,14 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+---
+<ToolLayout slug="formatos-texto">
+<label>Texto <textarea id="input" rows="4">hola mundo desde mi web</textarea></label>
+<div id="list" class="grid two"></div>
+</ToolLayout>
+<script>
+import { $, on, rows } from '../scripts/ui.js';
+import { formats } from '../scripts/text.js';
+const update = () => rows('#list', formats($('#input').value));
+on('#input', update);
+update();
+</script>

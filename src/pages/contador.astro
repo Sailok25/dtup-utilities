@@ -1,0 +1,22 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+---
+<ToolLayout slug="contador">
+<label>Texto <textarea id="input" rows="8" placeholder="Pega tu texto"></textarea></label>
+<div id="stats" class="grid three"></div>
+</ToolLayout>
+<script>
+import { $, on, rows } from '../scripts/ui.js';
+function update() {
+  const s = $('#input').value;
+  rows('#stats', [
+    ['Caracteres', [...s].length],
+    ['Sin espacios', [...s.replace(/\s/g, '')].length],
+    ['Palabras', s.match(/[\p{L}\p{N}]+/gu)?.length ?? 0],
+    ['Frases', s.split(/[.!?…]+(?:\s|$)/).filter((x) => x.trim()).length],
+    ['Párrafos', s.split(/\n+/).filter((x) => x.trim()).length],
+  ]);
+}
+on('#input', update);
+update();
+</script>

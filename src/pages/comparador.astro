@@ -1,0 +1,22 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+---
+<ToolLayout slug="comparador">
+<div class="grid two"><label>Original <textarea id="a" rows="6"></textarea></label><label>Modificado <textarea id="b" rows="6"></textarea></label></div>
+<p id="summary" class="muted"></p>
+<div id="out" class="result diff"></div>
+</ToolLayout>
+<script>
+import { $, on } from '../scripts/ui.js';
+import { diff } from '../scripts/text.js';
+on('#a, #b', () => {
+  const parts = diff($('#a').value, $('#b').value);
+  if (!parts) return ($('#summary').textContent = 'Textos demasiado largos.');
+  $('#summary').textContent = `Añadidas: ${parts.filter((p) => p[0] === 'ins').length} · Eliminadas: ${parts.filter((p) => p[0] === 'del').length}`;
+  $('#out').replaceChildren(...parts.flatMap(([type, word]) => {
+    const el = document.createElement(type === 'same' ? 'span' : type);
+    el.textContent = word;
+    return [el, ' '];
+  }));
+});
+</script>

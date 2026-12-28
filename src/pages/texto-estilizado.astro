@@ -1,0 +1,16 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import InfoBox from '../components/InfoBox.astro';
+---
+<ToolLayout slug="texto-estilizado">
+<label>Tu texto <input id="input" value="Hola mundo" /></label>
+<div id="list" class="grid two"></div>
+<InfoBox slot="info" title="Ojo">Los estilos usan caracteres Unicode. Algunas apps no los muestran y los lectores de pantalla los leen mal. Las tildes y la ñ pueden quedar sin estilo.</InfoBox>
+</ToolLayout>
+<script>
+import { $, on, rows } from '../scripts/ui.js';
+import { styles } from '../scripts/text.js';
+const update = () => rows('#list', styles($('#input').value));
+on('#input', update);
+update();
+</script>

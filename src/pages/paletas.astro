@@ -1,0 +1,39 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+---
+<ToolLayout slug="paletas">
+<div class="grid two"><label>Color base <input id="base" type="color" value="#ff5257" /></label>
+<label>Armonía <select id="mode"><option value="0,180,30,210,330">Complementarios</option><option value="-60,-30,0,30,60">Análogos</option><option value="mono">Monocromáticos</option><option value="0,120,240,60,180">Tríadas</option></select></label></div>
+<button id="random" class="btn primary">Paleta aleatoria</button>
+<div id="palette" class="grid two"></div>
+</ToolLayout>
+<script>
+import { randomInt } from '../scripts/random.js';
+import { $, on } from '../scripts/ui.js';
+import { copy } from '../scripts/clipboard.js';
+import { hexToHsl, hslToHex, describe } from '../scripts/color.js';
+function update() {
+  const [h, s, l] = hexToHsl($('#base').value);
+  const mode = $('#mode').value;
+  const colors = mode === 'mono' ? [20, 35, 50, 65, 80].map((x) => hslToHex(h, s, x))
+    : mode.split(',').map((d) => hslToHex(h + Number(d), s, l));
+  $('#palette').replaceChildren(...colors.map((hex) => {
+    const box = document.createElement('div');
+    box.className = 'card';
+    const sample = document.createElement('div');
+    sample.className = 'swatch';
+    sample.style.background = hex;
+    box.append(sample, ...describe(hex).map(([, value]) => {
+      const b = document.createElement('button');
+      b.className = 'btn';
+      b.textContent = value;
+      b.addEventListener('click', () => copy(value, b));
+      return b;
+    }));
+    return box;
+  }));
+}
+on('#base, #mode', update);
+on('#random', () => { $('#base').value = hslToHex(randomInt(360), 45 + randomInt(45), 40 + randomInt(25)); update(); }, 'click');
+update();
+</script>

@@ -1,0 +1,40 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import InfoBox from '../components/InfoBox.astro';
+---
+<ToolLayout slug="hashes">
+<label>Texto <textarea id="input" rows="4"></textarea></label>
+<label>…o un archivo <input id="file" type="file" /></label>
+<div id="list" class="grid"></div>
+<label>Comparar con este hash <input id="compare" /></label>
+<p id="match"></p>
+<InfoBox slot="info" title="Seguridad y usos">MD5 y SHA-1 están rotos: úsalos solo para detectar errores accidentales. SHA-256 y SHA-512 sirven para verificar integridad. Ninguno, por sí solo, es adecuado para guardar contraseñas.</InfoBox>
+</ToolLayout>
+<script>
+import { md5 } from 'js-md5';
+import { $, on, rows } from '../scripts/ui.js';
+let current = [], request = 0;
+const compare = () => {
+  const x = $('#compare').value.trim().toLowerCase();
+  const hit = current.find((h) => h[1] === x);
+  $('#match').textContent = !x ? '' : hit ? `✓ Coincide (${hit[0]})` : '✗ No coincide';
+};
+async function update(fromFile) {
+  const id = ++request;
+  const file = $('#file').files[0];
+  const bytes = fromFile && file ? new Uint8Array(await file.arrayBuffer()) : new TextEncoder().encode($('#input').value);
+  const list = [['MD5', md5(bytes)]];
+  for (const name of ['SHA-1', 'SHA-256', 'SHA-512']) {
+    const digest = await crypto.subtle.digest(name, bytes);
+    list.push([name, [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('')]);
+  }
+  if (id !== request) return;
+  current = list;
+  rows('#list', list);
+  compare();
+}
+on('#input', () => update(false));
+on('#file', () => update(true), 'change');
+on('#compare', compare);
+update(false);
+</script>

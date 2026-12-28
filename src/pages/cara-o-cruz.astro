@@ -1,0 +1,20 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+---
+<ToolLayout slug="cara-o-cruz">
+<output id="result" class="result big">—</output>
+<button id="go" class="btn primary">Lanzar moneda</button>
+<p id="stats" class="muted">Cara: 0 · Cruz: 0</p>
+<button id="reset" class="btn">Reiniciar estadísticas</button>
+</ToolLayout>
+<script>
+import { randomInt } from '../scripts/random.js';
+import { $, on } from '../scripts/ui.js';
+let count = [0, 0];
+const show = () => {
+  const total = count[0] + count[1];
+  $('#stats').textContent = `Cara: ${count[0]} · Cruz: ${count[1]}${total ? ` · ${Math.round(count[0] / total * 100)}% cara` : ''}`;
+};
+on('#go', () => { const r = randomInt(2); count[r]++; $('#result').textContent = r ? 'Cruz' : 'Cara'; show(); }, 'click');
+on('#reset', () => { count = [0, 0]; $('#result').textContent = '—'; show(); }, 'click');
+</script>

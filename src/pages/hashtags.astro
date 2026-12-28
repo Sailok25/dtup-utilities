@@ -1,0 +1,19 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import CopyButton from '../components/CopyButton.astro';
+---
+<ToolLayout slug="hashtags">
+<label>Palabras clave (separadas por comas) <input id="input" placeholder="viajes, playa, verano" /></label>
+<textarea id="output" rows="6" readonly></textarea>
+<CopyButton target="#output" />
+</ToolLayout>
+<script>
+import { $, on } from '../scripts/ui.js';
+on('#input', () => {
+  const keys = $('#input').value.split(',').map((k) => k.match(/[\p{L}\d]+/gu)?.join('').toLowerCase()).filter(Boolean);
+  const tags = new Set(keys);
+  keys.forEach((a) => keys.forEach((b) => a !== b && tags.add(a + b)));
+  keys.forEach((k) => ['love', 'life', 'gram', 'oftheday', 'lovers'].forEach((s) => tags.add(k + s)));
+  $('#output').value = [...tags].slice(0, 30).map((t) => '#' + t).join(' ');
+});
+</script>

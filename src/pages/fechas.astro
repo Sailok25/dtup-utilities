@@ -1,0 +1,27 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+---
+<ToolLayout slug="fechas">
+<p>Timestamp actual: <code id="now"></code></p>
+<label>Fecha y hora (tu zona) <input id="date" type="datetime-local" step="1" /></label>
+<div id="fromDate" class="grid two"></div>
+<label>Timestamp Unix <input id="stamp" inputmode="numeric" /></label>
+<label>Unidad <select id="unit"><option value="1000">Segundos</option><option value="1">Milisegundos</option></select></label>
+<div id="fromStamp" class="grid two"></div>
+</ToolLayout>
+<script>
+import { $, on, rows } from '../scripts/ui.js';
+const tick = () => ($('#now').textContent = Math.floor(Date.now() / 1000));
+setInterval(tick, 1000); tick();
+on('#date', () => {
+  const ms = new Date($('#date').value).getTime();
+  rows('#fromDate', Number.isNaN(ms) ? [] : [['Segundos', Math.floor(ms / 1000)], ['Milisegundos', ms]]);
+});
+function fromStamp() {
+  const raw = $('#stamp').value.trim();
+  const d = new Date(Number(raw) * Number($('#unit').value));
+  rows('#fromStamp', !raw ? [] : Number.isNaN(d.getTime()) ? [['Error', 'Timestamp no válido']]
+    : [['Hora local', d.toLocaleString('es-ES')], ['UTC (ISO)', d.toISOString()]]);
+}
+on('#stamp, #unit', fromStamp);
+</script>

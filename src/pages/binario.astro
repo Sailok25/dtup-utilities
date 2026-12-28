@@ -1,0 +1,20 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import TextIO from '../components/TextIO.astro';
+---
+<ToolLayout slug="binario">
+<TextIO>
+<label>Sistema <select id="base"><option value="2">Binario</option><option value="16">Hexadecimal</option><option value="10">Decimal</option></select></label>
+<div class="actions"><button id="enc" class="btn primary">Texto → Código</button><button id="dec" class="btn">Código → Texto</button></div>
+</TextIO>
+</ToolLayout>
+<script>
+import { $, on } from '../scripts/ui.js';
+import { toBase, fromBase } from '../scripts/text.js';
+const run = (fn) => {
+  try { $('#output').value = fn($('#input').value, Number($('#base').value)); }
+  catch { $('#output').value = 'Código no válido. Separa los valores con espacios.'; }
+};
+on('#enc', () => run(toBase), 'click');
+on('#dec', () => run(fromBase), 'click');
+</script>

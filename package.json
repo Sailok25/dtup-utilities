@@ -1,0 +1,22 @@
+{
+  "name": "dtup-utilidades",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@lucide/astro": "^1.96.0",
+    "astro": "^7.5.3",
+    "exceljs": "^4.4.0",
+    "js-md5": "^0.11.0",
+    "jspdf": "^4.2.1",
+    "qrcode": "^1.5.4"
+  }
+}

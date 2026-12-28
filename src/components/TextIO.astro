@@ -1,0 +1,9 @@
+---
+// Caja de entrada + resultado, usada por los conversores.
+import CopyButton from './CopyButton.astro';
+const { placeholder = 'Escribe aquí…' } = Astro.props;
+---
+<label>Texto <textarea id="input" rows="5" placeholder={placeholder}></textarea></label>
+<slot />
+<label>Resultado <textarea id="output" rows="5" readonly></textarea></label>
+<CopyButton target="#output" />

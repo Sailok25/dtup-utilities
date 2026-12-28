@@ -1,0 +1,23 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+---
+<ToolLayout slug="porcentajes">
+<div class="grid two"><label>Valor A <input id="a" type="number" value="20" /></label><label>Valor B <input id="b" type="number" value="150" /></label></div>
+<div id="list" class="grid two"></div>
+</ToolLayout>
+<script>
+import { $, on, rows } from '../scripts/ui.js';
+const f = (n) => (Number.isFinite(n) ? n.toLocaleString('es-ES', { maximumFractionDigits: 4 }) : '—');
+function update() {
+  const a = Number($('#a').value), b = Number($('#b').value);
+  rows('#list', [
+    [`El ${a}% de ${b}`, f(a * b / 100)],
+    [`Qué % es ${a} de ${b}`, f(a / b * 100) + ' %'],
+    [`${b} con ${a}% de descuento`, f(b * (1 - a / 100))],
+    [`${b} con ${a}% de incremento`, f(b * (1 + a / 100))],
+    [`Cambio de ${a} a ${b}`, f((b - a) / Math.abs(a) * 100) + ' %'],
+  ]);
+}
+on('#a, #b', update);
+update();
+</script>

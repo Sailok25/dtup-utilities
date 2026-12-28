@@ -1,0 +1,46 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import InfoBox from '../components/InfoBox.astro';
+---
+<ToolLayout slug="contrasenas">
+  <output id="result" class="result"></output>
+  <p id="strength" class="muted"></p>
+  <label>Longitud: <strong id="len-label">18</strong>
+    <input id="length" type="range" min="8" max="64" value="18" /></label>
+  <label><input type="checkbox" class="set" value="ABCDEFGHIJKLMNOPQRSTUVWXYZ" checked /> Mayúsculas</label>
+  <label><input type="checkbox" class="set" value="abcdefghijklmnopqrstuvwxyz" checked /> Minúsculas</label>
+  <label><input type="checkbox" class="set" value="0123456789" checked /> Números</label>
+  <label><input type="checkbox" class="set" value="!@#$%^&*?" checked /> Símbolos</label>
+  <label><input type="checkbox" id="similar" /> Excluir similares (i, l, 1, O, 0)</label>
+  <div class="actions">
+    <button id="new" class="btn primary">Generar otra</button>
+    <button id="copy" class="btn">Copiar contraseña</button>
+  </div>
+  <InfoBox slot="info" title="💡 Consejo">Usa una contraseña distinta en cada sitio y guárdalas en un gestor.</InfoBox>
+  <InfoBox slot="info" title="🔒 Privacidad">Se genera en tu navegador con Web Crypto. No se envía a ningún servidor.</InfoBox>
+</ToolLayout>
+<script>
+  import { generatePassword } from '../scripts/password.js';
+  import { copy } from '../scripts/clipboard.js';
+  const $ = (s) => document.querySelector(s);
+  function update() {
+    const length = Number($('#length').value);
+    $('#len-label').textContent = length;
+    let sets = [...document.querySelectorAll('.set:checked')].map((i) => i.value);
+    if ($('#similar').checked) sets = sets.map((s) => s.replace(/[il1O0]/g, ''));
+    $('#copy').disabled = !sets.length;
+    if (!sets.length) {
+      $('#result').textContent = '';
+      $('#strength').textContent = 'Marca al menos un tipo de carácter.';
+      return;
+    }
+    $('#result').textContent = generatePassword(length, sets);
+    const bits = Math.floor(length * Math.log2(sets.join('').length));
+    const level = bits < 50 ? 'Débil' : bits < 80 ? 'Aceptable' : 'Muy fuerte';
+    $('#strength').textContent = `Fortaleza: ${level} (~${bits} bits de entropía)`;
+  }
+  document.querySelectorAll('input').forEach((i) => i.addEventListener('input', update));
+  $('#new').addEventListener('click', update);
+  $('#copy').addEventListener('click', (e) => copy($('#result').textContent, e.currentTarget));
+  update();
+</script>

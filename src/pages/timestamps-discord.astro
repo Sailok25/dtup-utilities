@@ -1,0 +1,58 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import InfoBox from '../components/InfoBox.astro';
+---
+<ToolLayout slug="timestamps-discord">
+  <div class="grid three">
+    <label>Fecha <input id="date" type="date" /></label>
+    <label>Hora <input id="time" type="time" /></label>
+    <label>Zona horaria <select id="zone"></select></label>
+  </div>
+  <button id="now" class="btn">Usar fecha y hora actual</button>
+  <div id="formats" class="grid two"></div>
+  <InfoBox slot="info" title="❓ ¿Cómo funciona?">Discord muestra cada código en la hora local de quien lo lee.</InfoBox>
+  <InfoBox slot="info" title="💡 ¿Cómo usarlo?">Elige fecha y hora, copia un código y pégalo en tu mensaje.</InfoBox>
+</ToolLayout>
+<script>
+  import { toUnix } from '../scripts/time.js';
+  import { copy } from '../scripts/clipboard.js';
+  const $ = (s) => document.querySelector(s);
+  const local = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const zones = [...new Set([local, 'UTC', ...Intl.supportedValuesOf('timeZone')])];
+  $('#zone').append(...zones.map((z) => new Option(z, z)));
+
+  const formats = { d: 'Fecha corta', D: 'Fecha larga', t: 'Hora corta', T: 'Hora con segundos', f: 'Fecha y hora', F: 'Fecha y hora larga', R: 'Tiempo relativo' };
+
+  function update() {
+    const { value: date } = $('#date');
+    const { value: time } = $('#time');
+    if (!date || !time) return $('#formats').replaceChildren();
+    const unix = toUnix(date, time, $('#zone').value);
+    $('#formats').replaceChildren(...Object.entries(formats).map(([key, name]) => {
+      const code = `<t:${unix}:${key}>`;
+      const box = document.createElement('div');
+      box.className = 'card';
+      const title = document.createElement('strong');
+      title.textContent = name;
+      const pre = document.createElement('code');
+      pre.textContent = code;
+      const button = document.createElement('button');
+      button.className = 'btn';
+      button.textContent = 'Copiar';
+      button.addEventListener('click', () => copy(code, button));
+      box.append(title, pre, button);
+      return box;
+    }));
+  }
+  function now() {
+    const d = new Date();
+    const pad = (n) => String(n).padStart(2, '0');
+    $('#date').value = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    $('#time').value = `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    $('#zone').value = local;
+    update();
+  }
+  ['#date', '#time', '#zone'].forEach((s) => $(s).addEventListener('input', update));
+  $('#now').addEventListener('click', now);
+  now();
+</script>

@@ -1,0 +1,21 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Icon from '../components/Icon.astro';
+import { tools, categories } from '../data/site.js';
+const { slug } = Astro.props;
+const tool = tools.find((t) => t.slug === slug);
+const category = categories.find((c) => c.id === tool.categories[0]);
+---
+<BaseLayout title={tool.name} description={tool.description}>
+  <div class="narrow">
+    <Breadcrumbs category={category} title={tool.name} />
+    <h1><Icon name={tool.icon} size={34} /> {tool.name}</h1>
+    <p class="muted">{tool.description}</p>
+    <div class="panel"><slot /></div>
+    <div class="grid two"><slot name="info" /></div>
+  </div>
+</BaseLayout>
+<script>
+  import '../scripts/copy-buttons.js';
+</script>

@@ -1,0 +1,12 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import TextIO from '../components/TextIO.astro';
+---
+<ToolLayout slug="braille">
+<TextIO />
+</ToolLayout>
+<script>
+import { $, on } from '../scripts/ui.js';
+import { toBraille } from '../scripts/text.js';
+on('#input', () => ($('#output').value = toBraille($('#input').value)));
+</script>

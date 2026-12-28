@@ -1,0 +1,13 @@
+---
+import { SITE, categories, url } from '../data/site.js';
+import { logo } from '../data/logo.js';
+---
+<header class="header">
+  <div class="container bar">
+    <a class="brand" href={url()}><img src={logo()} alt="" width="34" height="34" />{SITE.name}</a>
+    <nav>
+      <a href={url()}>Inicio</a>
+      {categories.map((c) => <a href={url(`${c.id}/`)}>{c.name}</a>)}
+    </nav>
+  </div>
+</header>

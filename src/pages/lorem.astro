@@ -1,0 +1,29 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import CopyButton from '../components/CopyButton.astro';
+---
+<ToolLayout slug="lorem">
+<div class="grid two"><label>Cantidad <input id="n" type="number" min="1" max="5000" value="3" /></label>
+<label>Tipo <select id="type"><option value="p">Párrafos</option><option value="s">Frases</option><option value="w">Palabras</option><option value="c">Caracteres</option></select></label></div>
+<button id="go" class="btn primary">Generar</button>
+<textarea id="output" rows="10" readonly></textarea>
+<CopyButton target="#output" />
+</ToolLayout>
+<script>
+import { randomInt } from '../scripts/random.js';
+import { $, on } from '../scripts/ui.js';
+const W = 'lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua enim ad minim veniam quis nostrud exercitation ullamco laboris nisi aliquip ex ea commodo consequat'.split(' ');
+const words = (n) => Array.from({ length: n }, () => W[randomInt(W.length)]);
+const sentence = () => words(8 + randomInt(8)).join(' ').replace(/^./, (c) => c.toUpperCase()) + '.';
+const many = (n, f) => Array.from({ length: n }, f);
+function go() {
+  const n = Math.min(5000, Math.max(1, Math.floor(Number($('#n').value)) || 1));
+  const type = $('#type').value;
+  $('#output').value = type === 'w' ? words(n).join(' ')
+    : type === 's' ? many(n, sentence).join(' ')
+    : type === 'c' ? words(n).join(' ').slice(0, n)
+    : many(Math.min(n, 200), () => many(4, sentence).join(' ')).join('\n\n');
+}
+on('#go', go, 'click');
+go();
+</script>

@@ -1,0 +1,12 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import TextIO from '../components/TextIO.astro';
+---
+<ToolLayout slug="atbash">
+<TextIO />
+</ToolLayout>
+<script>
+import { $, on } from '../scripts/ui.js';
+import { atbash } from '../scripts/text.js';
+on('#input', () => ($('#output').value = atbash($('#input').value)));
+</script>
