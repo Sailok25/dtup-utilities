@@ -9,7 +9,8 @@ const faqs = guide?.faqs ?? [[fallback.question, fallback.answer]];
 ---
 <section class="card block">
   <h2>{t('Cómo funciona')}</h2>
-  <p class="muted">{guide?.about ?? fallback.how}</p>
+  <p class="muted">{guide?.about ?? fallback.about ?? fallback.how}</p>
+  {!guide && fallback.about && <p class="muted">{fallback.how}</p>}
   {guide && <ol class="steps">{guide.steps.map((step) => <li>{step}</li>)}</ol>}
 </section>
 <section class="card block">

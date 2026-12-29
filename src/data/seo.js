@@ -1,3 +1,5 @@
+import generic from '../tools/index.js';
+
 // Textos SEO de cada herramienta. Edítalos para mejorarlos.
 export const SEO = {
   "unir-pdf": {"title": "Unir PDF online gratis", "description": "Junta varios archivos PDF en un solo documento sin subirlos a ningún servidor.", "how": "Elige dos o más PDF y descarga el resultado.", "question": "¿Se suben mis documentos?", "answer": "No. Se procesan en tu navegador."},
@@ -227,4 +229,10 @@ export const SEO = {
     "question": "¿Puedo cerrar la pestaña?",
     "answer": "No. Al cerrarla se pierden el tiempo y las vueltas."
   }
+};
+
+const HOW = 'Rellena los campos: el resultado se actualiza al momento y puedes copiarlo.';
+for (const t of generic) SEO[t.slug] = {
+  title: `${t.name[0]} online gratis`, description: `${t.desc[0]} Gratis y sin registro.`, about: `${t.desc[0]} ${t.info[0]}`, how: HOW,
+  question: '¿Se envían mis datos a un servidor?', answer: 'No. El cálculo se hace en tu navegador.',
 };

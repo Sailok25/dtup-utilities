@@ -1,0 +1,26 @@
+---
+// Formulario y resultado de las utilidades definidas en src/tools.
+import CopyButton from './CopyButton.astro';
+import { useI18n } from '../i18n/routes.js';
+const { tool } = Astro.props;
+const { lang, t } = useI18n(Astro.url);
+const i = lang === 'en' ? 1 : 0;
+---
+<div id="generic" class="fields" data-slug={tool.slug}>
+  {tool.fields.map((f) => (
+    <label class={f.type === 'textarea' ? 'wide' : ''}>{f.label[i]}
+      {f.type === 'textarea' ? <textarea name={f.id} rows="6" spellcheck="false">{f.value}</textarea>
+        : f.type === 'select' ? <select name={f.id}>{f.options.map(([v, l]) => <option value={v} selected={v === f.value}>{l ? l[i] : v}</option>)}</select>
+        : <input name={f.id} type={f.type} value={f.value} step={f.type === 'number' ? 'any' : undefined} />}
+    </label>
+  ))}
+</div>
+<button id="run" class="btn primary" type="button">{t('Actualizar resultado')}</button>
+<div id="preview-box" class="preview-box" hidden><div id="preview"></div></div>
+<p id="error" role="status"></p>
+<div id="rows" class="grid two" hidden></div>
+<label id="out-box" hidden>{t('Resultado')} <textarea id="output" rows="6" readonly spellcheck="false"></textarea></label>
+<CopyButton target="#output" />
+<script>
+  import '../scripts/generic.js';
+</script>

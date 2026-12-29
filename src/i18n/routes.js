@@ -1,4 +1,5 @@
 import { url } from '../data/site.js';
+import generic from '../tools/index.js';
 import { translate } from './t.js';
 
 // Ruta en español → ruta en inglés (dentro de /en/).
@@ -62,6 +63,10 @@ export const PATHS = {
   "divisas/usd-a-eur/": "currency/usd-to-eur/",
   "divisas/gbp-a-eur/": "currency/gbp-to-eur/"
 };
+
+PATHS['desarrollo/'] = 'developer-tools/';
+PATHS['finanzas/'] = 'finance/';
+for (const t of generic) PATHS[`${t.slug}/`] = `${t.en}/`;
 
 export const getLang = (current) => (current.pathname.startsWith(url('en')) ? 'en' : 'es');
 export const href = (lang, path = '') => url(lang === 'en' ? `en/${PATHS[path] ?? path}` : path);

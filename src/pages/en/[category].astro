@@ -1,10 +1,17 @@
 ---
 import CategoryView from '../../views/CategoryView.astro';
+import ToolPage from '../../components/ToolPage.astro';
 import { categories } from '../../data/site.js';
+import generic from '../../tools/index.js';
 import { PATHS } from '../../i18n/routes.js';
 
 export function getStaticPaths() {
-  return categories.map((c) => ({ params: { category: PATHS[`${c.id}/`].slice(0, -1) }, props: { category: c } }));
+  const en = (slug) => PATHS[`${slug}/`].slice(0, -1);
+  return [
+    ...categories.map((c) => ({ params: { category: en(c.id) }, props: { category: c } })),
+    ...generic.map((tool) => ({ params: { category: en(tool.slug) }, props: { tool } })),
+  ];
 }
+const { category, tool } = Astro.props;
 ---
-<CategoryView category={Astro.props.category} />
+{tool ? <ToolPage tool={tool} /> : <CategoryView category={category} />}

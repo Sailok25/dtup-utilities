@@ -1,3 +1,5 @@
+import generic from '../tools/index.js';
+
 export const SEO_EN = {
   "unir-pdf": {"title": "Merge PDF files online for free", "description": "Combine several PDFs into one without uploading them.", "how": "Choose two or more PDFs and download the result.", "question": "Are my documents uploaded?", "answer": "No. They are processed in your browser."},
   "extraer-paginas-pdf": {"title": "Extract pages from a PDF", "description": "Create a new PDF with only the pages you need.", "how": "Choose the PDF, enter the pages and download.", "question": "Is the original changed?", "answer": "No. A new file is created."},
@@ -226,4 +228,10 @@ export const SEO_EN = {
     "question": "Can I close the tab?",
     "answer": "No, the time would be lost."
   }
+};
+
+for (const t of generic) SEO_EN[t.slug] = {
+  title: `Free online ${t.name[1]}`, description: `${t.desc[1]} Free, no sign-up.`, about: `${t.desc[1]} ${t.info[1]}`,
+  how: 'Fill in the fields: the result updates instantly and you can copy it.',
+  question: 'Is my data sent to a server?', answer: 'No. Everything is calculated in your browser.',
 };

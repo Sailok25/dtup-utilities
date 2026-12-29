@@ -1,8 +1,12 @@
 // Cambia aquí el nombre, las categorías y las herramientas.
+import generic from '../tools/index.js';
+
 export const SITE = { name: 'DTUP', tagline: 'Herramientas gratuitas, rápidas y sin registro' };
 
 // icon: nombre de un icono de Lucide (ver components/Icon.astro)
 export const categories = [
+  { id: 'desarrollo', name: 'Desarrollo y Datos', icon: 'Code', description: 'JSON, codificación y conversión de datos.' },
+  { id: 'finanzas', name: 'Finanzas y Negocios', icon: 'Wallet', description: 'IVA, préstamos, márgenes y más.' },
   { id: 'pdf', name: 'Herramientas PDF', icon: 'FileText', description: 'Une, divide y gira documentos PDF.' },
   { id: 'generadores', name: 'Generadores', icon: 'Sparkles', description: 'Genera contenido y personaliza los resultados.' },
   { id: 'codigos', name: 'Texto y Códigos', icon: 'Binary', description: 'Formatos, alfabetos y sistemas de codificación.' },
@@ -52,6 +56,9 @@ export const tools = [
   { slug: 'qr', categories: ['otras'], icon: 'QrCode', name: 'Generador de QR', description: 'Texto, enlaces y Wi-Fi en PNG o SVG.' },
   { slug: 'cronometro', categories: ['otras'], icon: 'Timer', name: 'Cronómetro y Temporizador', description: 'Vueltas y cuenta atrás.' },
 ];
+
+// Utilidades definidas en src/tools.
+tools.push(...generic.map((t) => ({ slug: t.slug, categories: [t.category], icon: t.icon, name: t.name[0], description: t.desc[0] })));
 
 export const toolsIn = (id) => tools.filter((t) => t.categories.includes(id));
 export const url = (path = '') => `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${path}`;

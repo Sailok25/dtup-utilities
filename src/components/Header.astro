@@ -30,8 +30,8 @@ const quick = ['pdf', 'generadores', 'calculadoras', 'diseno'].map((id) => categ
         <details class="menu-cat">
           <summary><Icon name={c.icon} size={18} /> {t(c.name)}</summary>
           <ul>
-            {toolsIn(c.id).map((x) => <li><a href={to(`${x.slug}/`)}><Icon name={x.icon} size={16} /> {t(x.name)}</a></li>)}
-            <li><a class="all" href={to(`${c.id}/`)}>{t('Ver categoría')} →</a></li>
+            {toolsIn(c.id).slice(0, 7).map((x) => <li><a href={to(`${x.slug}/`)}><Icon name={x.icon} size={16} /> {t(x.name)}</a></li>)}
+            <li><a class="all" href={to(`${c.id}/`)}>{t('Ver categoría')} ({toolsIn(c.id).length}) →</a></li>
           </ul>
         </details>
       ))}

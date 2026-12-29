@@ -1,5 +1,13 @@
+import generic from '../tools/index.js';
+
 // Traducciones: texto en español → inglés.
 export const EN = {
+  "Desarrollo y Datos": "Developer & Data",
+  "JSON, codificación y conversión de datos.": "JSON, encoding and data conversion.",
+  "Finanzas y Negocios": "Finance & Business",
+  "IVA, préstamos, márgenes y más.": "VAT, loans, margins and more.",
+  "Actualizar resultado": "Update result",
+  "Revisa los datos introducidos.": "Check the values you entered.",
   "Herramientas": "Tools",
   "Ver categoría": "View category",
   "Herramientas PDF": "PDF Tools",
@@ -444,3 +452,8 @@ export const EN = {
   "Cambios": "Changes",
   "Estos términos pueden actualizarse. La fecha de arriba indica la versión vigente.": "These terms may be updated. The date above shows the current version."
 };
+
+for (const t of generic) {
+  EN[t.name[0]] ??= t.name[1];
+  EN[t.desc[0]] ??= t.desc[1];
+}

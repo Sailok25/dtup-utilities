@@ -1,0 +1,7 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import GenericTool from './GenericTool.astro';
+---
+<ToolLayout slug={Astro.props.tool.slug}>
+  <GenericTool tool={Astro.props.tool} />
+</ToolLayout>
