@@ -3,6 +3,10 @@ import { translate } from './t.js';
 
 // Ruta en español → ruta en inglés (dentro de /en/).
 export const PATHS = {
+  "pdf/": "pdf-tools/",
+  "unir-pdf/": "merge-pdf/",
+  "extraer-paginas-pdf/": "extract-pdf-pages/",
+  "rotar-pdf/": "rotate-pdf/",
   "": "",
   "soporte/": "support/",
   "terminos/": "terms/",

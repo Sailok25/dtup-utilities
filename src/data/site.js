@@ -3,6 +3,7 @@ export const SITE = { name: 'DTUP', tagline: 'Herramientas gratuitas, rápidas y
 
 // icon: nombre de un icono de Lucide (ver components/Icon.astro)
 export const categories = [
+  { id: 'pdf', name: 'Herramientas PDF', icon: 'FileText', description: 'Une, divide y gira documentos PDF.' },
   { id: 'generadores', name: 'Generadores', icon: 'Sparkles', description: 'Genera contenido y personaliza los resultados.' },
   { id: 'codigos', name: 'Texto y Códigos', icon: 'Binary', description: 'Formatos, alfabetos y sistemas de codificación.' },
   { id: 'texto', name: 'Herramientas de Texto', icon: 'Type', description: 'Analiza y modifica textos.' },
@@ -15,6 +16,9 @@ export const categories = [
 
 // La primera categoría es la principal; una herramienta puede estar en varias.
 export const tools = [
+  { slug: 'unir-pdf', categories: ['pdf'], icon: 'Files', name: 'Unir PDF', description: 'Junta varios PDF en uno.' },
+  { slug: 'extraer-paginas-pdf', categories: ['pdf'], icon: 'Scissors', name: 'Extraer Páginas PDF', description: 'Crea un PDF con las páginas que elijas.' },
+  { slug: 'rotar-pdf', categories: ['pdf'], icon: 'RotateCw', name: 'Rotar PDF', description: 'Gira todas las páginas.' },
   { slug: 'contrasenas', categories: ['generadores'], icon: 'KeyRound', name: 'Generador de Contraseñas', description: 'Contraseñas seguras y personalizables.' },
   { slug: 'lorem', categories: ['generadores'], icon: 'Text', name: 'Lorem Ipsum', description: 'Texto de relleno por palabras, frases, párrafos o caracteres.' },
   { slug: 'hashtags', categories: ['generadores'], icon: 'Hash', name: 'Generador de Hashtags', description: 'Hashtags a partir de palabras clave.' },

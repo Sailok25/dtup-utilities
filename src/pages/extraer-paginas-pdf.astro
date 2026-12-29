@@ -1,0 +1,33 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import { useI18n } from '../i18n/routes.js';
+const { t } = useI18n(Astro.url);
+---
+<ToolLayout slug="extraer-paginas-pdf">
+<label>{t('Archivo PDF')} <input id="file" type="file" accept="application/pdf" /></label>
+<label>{t('Páginas (ejemplo: 1-3, 5)')} <input id="pages" type="text" placeholder="1-3, 5" /></label>
+<button id="go" class="btn primary">{t('Descargar PDF')}</button>
+<p id="status" role="status"></p>
+</ToolLayout>
+<script>
+import { t } from '../i18n/client.js';
+import { $, on, download } from '../scripts/ui.js';
+import { extract } from '../scripts/pdf.js';
+on('#go', async () => {
+  const files = [...$('#file').files];
+  if (!files.length) return ($('#status').textContent = t('Elige un archivo PDF.'));
+  $('#go').disabled = true;
+  $('#status').textContent = t('Procesando…');
+  try {
+    const result = await extract(files[0], $('#pages').value);
+    if (!result) $('#status').textContent = t('Revisa las páginas indicadas.');
+    else {
+      download('paginas.pdf', result, 'application/pdf');
+      $('#status').textContent = t('✓ PDF creado.');
+    }
+  } catch {
+    $('#status').textContent = t('No se pudo procesar. Comprueba que sea un PDF sin contraseña.');
+  }
+  $('#go').disabled = false;
+}, 'click');
+</script>
