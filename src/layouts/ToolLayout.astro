@@ -4,6 +4,7 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Icon from '../components/Icon.astro';
 import { SEO_EN } from '../i18n/seo.en.js';
 import { SEO } from '../data/seo.js';
+import ToolGuide from '../components/ToolGuide.astro';
 import ToolCard from '../components/ToolCard.astro';
 import { tools, categories, toolsIn } from '../data/site.js';
 const { slug } = Astro.props;
@@ -25,10 +26,7 @@ Object.assign(schema, { name: seo.title, description: seo.description, inLanguag
     <div class="panel"><slot /></div>
     <div class="grid two"><slot name="info" /></div>
     <section class="prose">
-      <h2>{t('Cómo se usa')}</h2>
-      <p>{seo.how}</p>
-      <h2>{seo.question}</h2>
-      <p>{seo.answer}</p>
+      <ToolGuide slug={slug} fallback={seo} />
       <slot name="extra" />
       {related.length > 0 && <h2>{t('Herramientas relacionadas')}</h2>}
       <div class="grid two">{related.map((x) => <ToolCard tool={x} />)}</div>

@@ -90,3 +90,6 @@ input.result { width: 100%; min-height: 0; }
 .icon-btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 10px; font-size: 14px; }
 .moon, :root[data-theme="light"] .sun { display: none; }
 :root[data-theme="light"] .moon { display: inline; }
+.question { margin-bottom: 8px; gap: 0; }
+.question summary { cursor: pointer; font-weight: 600; }
+.question p { margin-bottom: 0; color: var(--muted); }

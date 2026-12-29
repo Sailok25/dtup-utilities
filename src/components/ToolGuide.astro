@@ -1,0 +1,23 @@
+---
+// "Cómo funciona" y preguntas frecuentes de una utilidad.
+import { useI18n } from '../i18n/routes.js';
+const { slug, fallback } = Astro.props;
+const { lang, t } = useI18n(Astro.url);
+const guides = import.meta.glob('../data/guides/*.js', { eager: true, import: 'default' });
+const guide = guides[`../data/guides/${slug}.js`]?.[lang];
+const faqs = guide?.faqs ?? [[fallback.question, fallback.answer]];
+---
+<h2>{t('Cómo funciona')}</h2>
+{guide ? (
+  <p>{guide.about}</p>
+  <ol>{guide.steps.map((step) => <li>{step}</li>)}</ol>
+) : (
+  <p>{fallback.how}</p>
+)}
+<h2>{t('Preguntas frecuentes')}</h2>
+{faqs.map(([question, answer]) => (
+  <details class="card question">
+    <summary>{question}</summary>
+    <p>{answer}</p>
+  </details>
+))}

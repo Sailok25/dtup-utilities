@@ -1,5 +1,6 @@
 // Traducciones: texto en español → inglés.
 export const EN = {
+  "Cómo funciona": "How it works",
   "Generadores": "Generators",
   "Texto y Códigos": "Text & Codes",
   "Herramientas de Texto": "Text Tools",
