@@ -7,17 +7,19 @@ const guides = import.meta.glob('../data/guides/*.js', { eager: true, import: 'd
 const guide = guides[`../data/guides/${slug}.js`]?.[lang];
 const faqs = guide?.faqs ?? [[fallback.question, fallback.answer]];
 ---
-<h2>{t('Cómo funciona')}</h2>
-{guide ? (
-  <p>{guide.about}</p>
-  <ol>{guide.steps.map((step) => <li>{step}</li>)}</ol>
-) : (
-  <p>{fallback.how}</p>
-)}
-<h2>{t('Preguntas frecuentes')}</h2>
-{faqs.map(([question, answer]) => (
-  <details class="card question">
-    <summary>{question}</summary>
-    <p>{answer}</p>
-  </details>
-))}
+<section class="card block">
+  <h2>{t('Cómo funciona')}</h2>
+  <p class="muted">{guide?.about ?? fallback.how}</p>
+  {guide && <ol class="steps">{guide.steps.map((step) => <li>{step}</li>)}</ol>}
+</section>
+<section class="card block">
+  <h2>{t('Preguntas frecuentes')}</h2>
+  <div>
+    {faqs.map(([question, answer]) => (
+      <details class="question">
+        <summary>{question}</summary>
+        <p>{answer}</p>
+      </details>
+    ))}
+  </div>
+</section>

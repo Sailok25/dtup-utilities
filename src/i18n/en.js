@@ -1,5 +1,7 @@
 // Traducciones: texto en español → inglés.
 export const EN = {
+  "Herramientas": "Tools",
+  "Ver categoría": "View category",
   "Herramientas PDF": "PDF Tools",
   "Une, divide y gira documentos PDF.": "Merge, split and rotate PDF documents.",
   "Unir PDF": "Merge PDF",

@@ -5,13 +5,11 @@ import Icon from '../components/Icon.astro';
 import { SEO_EN } from '../i18n/seo.en.js';
 import { SEO } from '../data/seo.js';
 import ToolGuide from '../components/ToolGuide.astro';
-import ToolCard from '../components/ToolCard.astro';
-import { tools, categories, toolsIn } from '../data/site.js';
+import { tools, categories } from '../data/site.js';
 const { slug } = Astro.props;
 
 const tool = tools.find((t) => t.slug === slug);
 const category = categories.find((c) => c.id === tool.categories[0]);
-const related = toolsIn(category.id).filter((t) => t.slug !== slug).slice(0, 4);
 const schema = { '@type': 'WebApplication', applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web',  offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' } };
 import { useI18n } from '../i18n/routes.js';
 const { lang, t } = useI18n(Astro.url);
@@ -19,18 +17,19 @@ const seo = (lang === 'en' ? SEO_EN : SEO)[slug];
 Object.assign(schema, { name: seo.title, description: seo.description, inLanguage: lang });
 ---
 <BaseLayout title={seo.title} description={seo.description} schema={schema}>
-  <div class="narrow">
+  <div class="tool-page">
     <Breadcrumbs category={category} title={t(tool.name)} />
-    <h1><Icon name={tool.icon} size={34} /> {t(tool.name)}</h1>
-    <p class="muted">{t(tool.description)}</p>
+    <div class="tool-head">
+      <span class="tool-icon"><Icon name={tool.icon} size={30} /></span>
+      <div>
+        <h1>{t(tool.name)}</h1>
+        <p class="muted">{t(tool.description)}</p>
+      </div>
+    </div>
     <div class="panel"><slot /></div>
-    <div class="grid two"><slot name="info" /></div>
-    <section class="prose">
-      <ToolGuide slug={slug} fallback={seo} />
-      <slot name="extra" />
-      {related.length > 0 && <h2>{t('Herramientas relacionadas')}</h2>}
-      <div class="grid two">{related.map((x) => <ToolCard tool={x} />)}</div>
-    </section>
+    <div class="grid info"><slot name="info" /></div>
+    <ToolGuide slug={slug} fallback={seo} />
+    <div class="prose"><slot name="extra" /></div>
   </div>
 </BaseLayout>
 <script>
