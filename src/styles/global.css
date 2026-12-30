@@ -242,3 +242,18 @@ input, select, textarea, .btn { border-radius: 12px; }
 @media (min-width: 1280px) { .header-search { display: block; } }
 @media (min-width: 1180px) and (max-width: 1279px) { .brand span { display: none; } }
 h1 em { white-space: nowrap; }
+
+/* 12. Conversor de archivos */
+.converter { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.drop { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 36px 16px; border: 2px dashed var(--border); border-radius: 16px; text-align: center; cursor: pointer; }
+.drop:hover, .drop.over, .drop:focus-within { border-color: var(--accent); }
+.sr { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.panel .files { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.files:empty { display: none; }
+.files li { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px; border: 1px solid var(--border); border-radius: 14px; }
+.files .name { flex: 1 1 180px; min-width: 0; display: grid; overflow-wrap: anywhere; }
+.files select { width: auto; }
+.files progress, .files .state { flex-basis: 100%; accent-color: var(--accent); }
+.files .state { font-size: .84rem; overflow-wrap: anywhere; }
+.files .state:empty, .files [hidden], .converter [hidden] { display: none; }
+.converter .small { font-size: .82rem; }

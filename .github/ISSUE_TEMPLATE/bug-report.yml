@@ -1,0 +1,38 @@
+name: "🐛 Bug report"
+description: Something is not working / Algo no funciona
+title: "fix: "
+labels: ["bug"]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: Page URL
+      placeholder: https://sailok25.github.io/dtup-utilities/
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Include what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Go to...
+        2. Type...
+        3. See...
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Browser and device
+      placeholder: "e.g. Chrome on Android"
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots

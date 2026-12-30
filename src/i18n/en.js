@@ -489,3 +489,30 @@ Object.assign(EN, {
   "Resultado": "Result",
   "Copiar resultado": "Copy result"
 });
+
+Object.assign(EN, {
+ "Elige archivos o arrástralos aquí": "Choose files or drop them here",
+ "Convertir": "Convert",
+ "Cancelar": "Cancel",
+ "Tus archivos no se suben a ningún servidor.": "Your files are never uploaded.",
+ "La primera vez se descarga el motor de conversión (unos 32 MB).": "The first run downloads the conversion engine (about 32 MB).",
+ "Convertir a": "Convert to",
+ "Descargar": "Download",
+ "Quitar": "Remove",
+ "Convirtiendo…": "Converting…",
+ "Cancelado.": "Cancelled.",
+ "No se pudo convertir. Comprueba que el archivo sea válido y tenga sonido o imagen.": "Could not convert. Check that the file is valid and has sound or picture.",
+ "Algún archivo no se pudo convertir.": "Some files could not be converted.",
+ "✓ Listo.": "✓ Done.",
+ "Conversiones más usadas": "Popular conversions",
+ "Conversor de Imágenes": "Image Converter",
+ "Conversor de Audio": "Audio Converter",
+ "Conversor de Vídeo": "Video Converter",
+ "JPG, PNG, WEBP, GIF, ICO, PDF y más.": "JPG, PNG, WEBP, GIF, ICO, PDF and more.",
+ "MP3, WAV, M4A, OGG, FLAC, AAC y MP4.": "MP3, WAV, M4A, OGG, FLAC, AAC and MP4.",
+ "MP4, WEBM, MOV, MKV, AVI y GIF.": "MP4, WEBM, MOV, MKV, AVI and GIF.",
+ "Imágenes, audio, vídeo, monedas, unidades y códigos.": "Images, audio, video, currencies, units and codes.",
+ "Entrada: JPG, PNG, WEBP, GIF, BMP, SVG, AVIF e ICO. De un GIF animado se usa el primer fotograma.": "Input: JPG, PNG, WEBP, GIF, BMP, SVG, AVIF and ICO. Only the first frame of an animated GIF is used.",
+ "Acepta audio y vídeo (se extrae el sonido). El MP4 lleva el audio sobre una imagen negra.": "Accepts audio and video (the sound is extracted). MP4 puts the audio over a black picture.",
+ "Convertir vídeo en el navegador es lento: empieza con archivos cortos.": "Converting video in the browser is slow: start with short files."
+});

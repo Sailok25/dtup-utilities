@@ -1,0 +1,9 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import Converter from '../components/Converter.astro';
+import FormatLinks from '../components/FormatLinks.astro';
+---
+<ToolLayout slug="convertir-imagen">
+<Converter kind="image" />
+<FormatLinks slot="extra" kind="image" />
+</ToolLayout>

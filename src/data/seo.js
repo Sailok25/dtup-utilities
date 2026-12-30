@@ -2,6 +2,9 @@ import generic from '../tools/index.js';
 
 // Textos SEO de cada herramienta. Edítalos para mejorarlos.
 export const SEO = {
+  "convertir-imagen": {"title": "Conversor de imágenes online gratis", "description": "Convierte JPG, PNG, WEBP, GIF, BMP, SVG, ICO, TIFF y PDF sin subir tus fotos.", "how": "", "question": "¿Se suben mis fotos?", "answer": "No. Se convierten en tu navegador."},
+  "convertir-audio": {"title": "Conversor de audio online gratis", "description": "Convierte MP3, WAV, M4A, OGG, FLAC y AAC, o crea un MP4, sin subir archivos.", "how": "", "question": "¿Se suben mis audios?", "answer": "No. Se convierten en tu navegador."},
+  "convertir-video": {"title": "Conversor de vídeo online gratis", "description": "Convierte MP4, WEBM, MOV, MKV, AVI y GIF en tu navegador, sin subir archivos.", "how": "", "question": "¿Se suben mis vídeos?", "answer": "No. Se convierten en tu navegador."},
   "unir-pdf": {"title": "Unir PDF online gratis", "description": "Junta varios archivos PDF en un solo documento sin subirlos a ningún servidor.", "how": "Elige dos o más PDF y descarga el resultado.", "question": "¿Se suben mis documentos?", "answer": "No. Se procesan en tu navegador."},
   "extraer-paginas-pdf": {"title": "Extraer páginas de un PDF", "description": "Crea un PDF nuevo solo con las páginas que necesites.", "how": "Elige el PDF, indica las páginas y descarga.", "question": "¿Se modifica el original?", "answer": "No. Se crea un archivo nuevo."},
   "rotar-pdf": {"title": "Rotar PDF online", "description": "Gira las páginas de un PDF 90, 180 o 270 grados.", "how": "Elige el PDF y el giro, y descarga.", "question": "¿Puedo girar una sola página?", "answer": "De momento se giran todas."},

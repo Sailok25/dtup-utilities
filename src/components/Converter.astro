@@ -1,0 +1,116 @@
+---
+import { KINDS } from '../data/convert.js';
+import { useI18n } from '../i18n/routes.js';
+const { kind, from, to } = Astro.props;
+const { t } = useI18n(Astro.url);
+const { accept, outputs, note } = KINDS[kind];
+---
+<div class="converter" data-kind={kind} data-outputs={outputs.join(',')} data-to={to ?? outputs[0]}>
+  <label class="drop">
+    <input type="file" accept={accept} multiple class="sr" />
+    <strong>{t('Elige archivos o arrástralos aquí')}</strong>
+    <span class="muted">{from && to ? `${from.toUpperCase()} → ${to.toUpperCase()}` : outputs.map((o) => o.toUpperCase()).join(' · ')}</span>
+  </label>
+  <ul class="files"></ul>
+  <div class="actions">
+    <button type="button" class="btn primary go" disabled>{t('Convertir')}</button>
+    <button type="button" class="btn cancel" hidden>{t('Cancelar')}</button>
+  </div>
+  <p class="status" role="status"></p>
+  <p class="muted small">{t(note)} {t('Tus archivos no se suben a ningún servidor.')}</p>
+  {kind !== 'image' && <p class="muted small">{t('La primera vez se descarga el motor de conversión (unos 32 MB).')} <a href="https://github.com/ffmpegwasm/ffmpeg.wasm" rel="noopener">FFmpeg</a> (GPL).</p>}
+</div>
+<script>
+  import { t, locale } from '../i18n/client.js';
+  import { download } from '../scripts/ui.js';
+
+  const box = document.querySelector('.converter');
+  const { kind } = box.dataset;
+  const outputs = box.dataset.outputs.split(',');
+  const $ = (s) => box.querySelector(s);
+  const input = $('input'), list = $('.files'), go = $('.go'), cancel = $('.cancel'), status = $('.status');
+  let items = [];
+  let busy = false;
+  let stopped = false;
+
+  const size = (n) => `${(n / (n < 1e6 ? 1e3 : 1e6)).toLocaleString(locale, { maximumFractionDigits: 1 })} ${n < 1e6 ? 'KB' : 'MB'}`;
+  const el = (tag, props = {}, ...children) => {
+    const node = Object.assign(document.createElement(tag), props);
+    node.append(...children);
+    return node;
+  };
+  const refresh = () => (go.disabled = busy || !items.length);
+
+  function add(files) {
+    if (busy) return;
+    for (const file of files) {
+      const select = el('select', {}, ...outputs.map((o) => new Option(o.toUpperCase(), o)));
+      select.value = box.dataset.to;
+      // No proponer el mismo formato que ya tiene el archivo.
+      const own = file.name.split('.').pop().toLowerCase().replace('jpeg', 'jpg');
+      if (select.value === own) select.value = outputs.find((o) => o !== own);
+      select.setAttribute('aria-label', t('Convertir a'));
+      const state = el('span', { className: 'state muted' });
+      const bar = el('progress', { max: 1, value: 0, hidden: true });
+      const result = el('button', { type: 'button', className: 'btn result-file', hidden: true }, t('Descargar'));
+      const remove = el('button', { type: 'button', className: 'btn remove', title: t('Quitar') }, '×');
+      remove.setAttribute('aria-label', t('Quitar'));
+      const row = el('li', {}, el('div', { className: 'name' }, el('strong', {}, file.name), el('small', { className: 'muted' }, size(file.size))), select, result, remove, bar, state);
+      const item = { file, select, state, bar, result, remove, row, blob: null };
+      // Al cambiar el formato, el resultado anterior deja de valer.
+      select.onchange = () => { item.blob = null; result.hidden = true; state.textContent = ''; };
+      result.onclick = () => download(item.name, item.blob);
+      remove.onclick = () => { items = items.filter((i) => i !== item); row.remove(); refresh(); };
+      items.push(item);
+      list.append(row);
+    }
+    input.value = '';
+    refresh();
+  }
+
+  input.addEventListener('change', () => add(input.files));
+  const drop = $('.drop');
+  for (const type of ['dragenter', 'dragover']) drop.addEventListener(type, (e) => { e.preventDefault(); drop.classList.add('over'); });
+  drop.addEventListener('dragleave', () => drop.classList.remove('over'));
+  drop.addEventListener('drop', (e) => { e.preventDefault(); drop.classList.remove('over'); add(e.dataTransfer.files); });
+
+  go.addEventListener('click', async () => {
+    busy = true;
+    stopped = false;
+    refresh();
+    cancel.hidden = kind === 'image';
+    status.textContent = t('Procesando…');
+    let failed = 0;
+    for (const item of items) {
+      if (stopped) break;
+      if (item.blob) continue;
+      const { file, select, state, bar, result, remove } = item;
+      const to = select.value;
+      select.disabled = remove.disabled = true;
+      state.textContent = t('Convirtiendo…');
+      bar.hidden = false;
+      bar.removeAttribute('value');
+      try {
+        if (kind === 'image') item.blob = await (await import('../scripts/convert/image.js')).convertImage(file, to);
+        else item.blob = await (await import('../scripts/convert/media.js')).convertMedia(file, to, kind, (p) => (bar.value = p));
+        item.name = `${file.name.replace(/\.[^.]+$/, '')}.${to}`;
+        result.hidden = false;
+        state.textContent = `✓ ${item.name} · ${size(item.blob.size)}`;
+      } catch {
+        if (!stopped) failed++;
+        state.textContent = stopped ? t('Cancelado.') : t('No se pudo convertir. Comprueba que el archivo sea válido y tenga sonido o imagen.');
+      }
+      bar.hidden = true;
+      select.disabled = remove.disabled = false;
+    }
+    busy = false;
+    cancel.hidden = true;
+    status.textContent = stopped ? t('Cancelado.') : failed ? t('Algún archivo no se pudo convertir.') : t('✓ Listo.');
+    refresh();
+  });
+
+  cancel.addEventListener('click', async () => {
+    stopped = true;
+    (await import('../scripts/convert/media.js')).cancelMedia();
+  });
+</script>

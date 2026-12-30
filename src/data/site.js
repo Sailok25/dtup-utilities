@@ -9,6 +9,9 @@ export { categories };
 
 // La primera categoría es la principal; una herramienta puede estar en varias.
 export const tools = [
+  { slug: 'convertir-imagen', categories: ['conversores'], icon: 'FileImage', name: 'Conversor de Imágenes', description: 'JPG, PNG, WEBP, GIF, ICO, PDF y más.' },
+  { slug: 'convertir-audio', categories: ['conversores'], icon: 'FileAudio', name: 'Conversor de Audio', description: 'MP3, WAV, M4A, OGG, FLAC, AAC y MP4.' },
+  { slug: 'convertir-video', categories: ['conversores'], icon: 'FileVideo', name: 'Conversor de Vídeo', description: 'MP4, WEBM, MOV, MKV, AVI y GIF.' },
   { slug: 'unir-pdf', categories: ['pdf'], icon: 'Files', name: 'Unir PDF', description: 'Junta varios PDF en uno.' },
   { slug: 'extraer-paginas-pdf', categories: ['pdf'], icon: 'Scissors', name: 'Extraer Páginas PDF', description: 'Crea un PDF con las páginas que elijas.' },
   { slug: 'rotar-pdf', categories: ['pdf'], icon: 'RotateCw', name: 'Rotar PDF', description: 'Gira todas las páginas.' },

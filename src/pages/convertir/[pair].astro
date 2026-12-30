@@ -1,0 +1,9 @@
+---
+import ConvertView from '../../views/ConvertView.astro';
+import { CONVERSIONS } from '../../data/convert.js';
+
+export function getStaticPaths() {
+  return CONVERSIONS.map((c) => ({ params: { pair: c.slug }, props: c }));
+}
+---
+<ConvertView {...Astro.props} />

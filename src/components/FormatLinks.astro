@@ -1,0 +1,14 @@
+---
+import { CONVERSIONS } from '../data/convert.js';
+import { useI18n } from '../i18n/routes.js';
+const { kind, current } = Astro.props;
+const { t, to } = useI18n(Astro.url);
+---
+<h2>{t('Conversiones más usadas')}</h2>
+<ul class="formats">
+  {CONVERSIONS.filter((c) => c.kind === kind && c.slug !== current).map((c) => <li><a href={to(`convertir/${c.slug}/`)}>{c.from.toUpperCase()} → {c.to.toUpperCase()}</a></li>)}
+</ul>
+<style>
+  .formats { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; }
+  .formats a { display: block; padding: 6px 14px; border: 1px solid var(--border); border-radius: 99px; background: var(--surface); }
+</style>

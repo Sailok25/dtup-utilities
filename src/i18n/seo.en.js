@@ -1,6 +1,9 @@
 import generic from '../tools/index.js';
 
 export const SEO_EN = {
+  "convertir-imagen": {"title": "Free online image converter", "description": "Convert JPG, PNG, WEBP, GIF, BMP, SVG, ICO, TIFF and PDF without uploading your photos.", "how": "", "question": "Are my photos uploaded?", "answer": "No. They are converted in your browser."},
+  "convertir-audio": {"title": "Free online audio converter", "description": "Convert MP3, WAV, M4A, OGG, FLAC and AAC, or make an MP4, without uploading files.", "how": "", "question": "Are my files uploaded?", "answer": "No. They are converted in your browser."},
+  "convertir-video": {"title": "Free online video converter", "description": "Convert MP4, WEBM, MOV, MKV, AVI and GIF in your browser, without uploading files.", "how": "", "question": "Are my videos uploaded?", "answer": "No. They are converted in your browser."},
   "unir-pdf": {"title": "Merge PDF files online for free", "description": "Combine several PDFs into one without uploading them.", "how": "Choose two or more PDFs and download the result.", "question": "Are my documents uploaded?", "answer": "No. They are processed in your browser."},
   "extraer-paginas-pdf": {"title": "Extract pages from a PDF", "description": "Create a new PDF with only the pages you need.", "how": "Choose the PDF, enter the pages and download.", "question": "Is the original changed?", "answer": "No. A new file is created."},
   "rotar-pdf": {"title": "Rotate a PDF online", "description": "Turn the pages of a PDF by 90, 180 or 270 degrees.", "how": "Choose the PDF and angle, then download.", "question": "Can I rotate a single page?", "answer": "For now all pages are rotated."},

@@ -1,6 +1,7 @@
 import { url } from '../data/site.js';
 import generic from '../tools/index.js';
 import { translate } from './t.js';
+import { CONVERSIONS } from '../data/convert.js';
 
 // Ruta en español → ruta en inglés (dentro de /en/).
 export const PATHS = {
@@ -72,6 +73,11 @@ PATHS['conversores/'] = 'converters/';
 PATHS['aleatoriedad/'] = 'randomness/';
 PATHS['tiempo/'] = 'time/';
 PATHS['herramientas/'] = 'utilities/';
+
+PATHS['convertir-imagen/'] = 'image-converter/';
+PATHS['convertir-audio/'] = 'audio-converter/';
+PATHS['convertir-video/'] = 'video-converter/';
+for (const c of CONVERSIONS) PATHS[`convertir/${c.slug}/`] = `convert/${c.en}/`;
 
 export const getLang = (current) => (`${current.pathname}/`.startsWith(url('en/')) ? 'en' : 'es');
 export const href = (lang, path = '') => url(lang === 'en' ? `en/${PATHS[path] ?? path}` : path);

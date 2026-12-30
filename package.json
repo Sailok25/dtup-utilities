@@ -12,15 +12,19 @@
     "preview": "astro preview"
   },
   "dependencies": {
+    "@ffmpeg/core": "^0.13.0",
+    "@ffmpeg/ffmpeg": "^0.13.0",
     "@fontsource-variable/inter": "^6.0.1",
     "@fontsource/instrument-serif": "^6.0.0",
     "@lucide/astro": "^1.96.0",
     "astro": "^7.5.3",
     "exceljs": "^4.4.0",
+    "gifenc": "^1.0.3",
     "js-md5": "^0.11.0",
     "js-yaml": "^5.6.2",
     "jspdf": "^4.2.1",
     "pdf-lib": "^1.17.1",
-    "qrcode": "^1.5.4"
+    "qrcode": "^1.5.4",
+    "utif2": "^4.1.0"
   }
 }

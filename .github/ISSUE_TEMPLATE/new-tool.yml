@@ -1,0 +1,37 @@
+name: "💡 New tool"
+description: Propose a new utility / Propón una herramienta nueva
+title: "feat: "
+labels: ["enhancement"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Tool name
+      placeholder: "e.g. Image compressor"
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options: [Design, Converters, Text, Randomness, Time, Calculators, Developer, PDF, Utilities, Other]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What should it do?
+      description: Describe what goes in and what comes out.
+    validations:
+      required: true
+  - type: textarea
+    id: examples
+    attributes:
+      label: Examples or references
+      description: Links or screenshots of similar tools.
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Contribution
+      options:
+        - label: I would like to build it and open a pull request

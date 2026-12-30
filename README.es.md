@@ -25,8 +25,8 @@
 
 ## ✨ Características
 
-- **102 herramientas** en 9 categorías, con buscador instantáneo (pulsa `/`).
-- **Privacidad:** los archivos y textos se procesan en tu navegador. El conversor de monedas consulta las tasas en [Frankfurter](https://frankfurter.dev) y el formulario de soporte se envía mediante [FormSubmit](https://formsubmit.co).
+- **105 herramientas** en 9 categorías, con buscador instantáneo (pulsa `/`).
+- **Privacidad:** los archivos y textos se procesan en tu navegador. El conversor de monedas consulta las tasas en [Frankfurter](https://frankfurter.dev) y el formulario de soporte se envía mediante [FormSubmit](https://formsubmit.co). Imágenes, audio y vídeo se convierten en tu dispositivo ([componentes de terceros](THIRD_PARTY_NOTICES.md)).
 - **Español e inglés**, tema claro y oscuro, y diseño adaptado a móvil, tablet y escritorio.
 
 ## 🔨 Herramientas
@@ -40,10 +40,10 @@
 </details>
 
 <details>
-<summary>🔁 <strong>Conversores</strong> (15)</summary>
+<summary>🔁 <strong>Conversores</strong> (18)</summary>
 <br>
 
-[Código Morse](https://sailok25.github.io/dtup-utilities/morse/) · [Texto a Binario](https://sailok25.github.io/dtup-utilities/binario/) · [Código César](https://sailok25.github.io/dtup-utilities/cesar/) · [Código Atbash](https://sailok25.github.io/dtup-utilities/atbash/) · [Idioma de la P](https://sailok25.github.io/dtup-utilities/idioma-p/) · [Texto a Braille](https://sailok25.github.io/dtup-utilities/braille/) · [Conversor de Monedas](https://sailok25.github.io/dtup-utilities/monedas/) · [Conversor de Unidades](https://sailok25.github.io/dtup-utilities/unidades/) · [Números Romanos](https://sailok25.github.io/dtup-utilities/numeros-romanos/) · [Conversor de presión](https://sailok25.github.io/dtup-utilities/conversor-presion/) · [Conversor de energía](https://sailok25.github.io/dtup-utilities/conversor-energia/) · [Conversor de potencia](https://sailok25.github.io/dtup-utilities/conversor-potencia/) · [Conversor de almacenamiento](https://sailok25.github.io/dtup-utilities/conversor-datos/) · [Conversor de frecuencia](https://sailok25.github.io/dtup-utilities/conversor-frecuencia/) · [Conversor de ángulos](https://sailok25.github.io/dtup-utilities/conversor-angulos/)
+[Conversor de Imágenes](https://sailok25.github.io/dtup-utilities/convertir-imagen/) · [Conversor de Audio](https://sailok25.github.io/dtup-utilities/convertir-audio/) · [Conversor de Vídeo](https://sailok25.github.io/dtup-utilities/convertir-video/) · [Código Morse](https://sailok25.github.io/dtup-utilities/morse/) · [Texto a Binario](https://sailok25.github.io/dtup-utilities/binario/) · [Código César](https://sailok25.github.io/dtup-utilities/cesar/) · [Código Atbash](https://sailok25.github.io/dtup-utilities/atbash/) · [Idioma de la P](https://sailok25.github.io/dtup-utilities/idioma-p/) · [Texto a Braille](https://sailok25.github.io/dtup-utilities/braille/) · [Conversor de Monedas](https://sailok25.github.io/dtup-utilities/monedas/) · [Conversor de Unidades](https://sailok25.github.io/dtup-utilities/unidades/) · [Números Romanos](https://sailok25.github.io/dtup-utilities/numeros-romanos/) · [Conversor de presión](https://sailok25.github.io/dtup-utilities/conversor-presion/) · [Conversor de energía](https://sailok25.github.io/dtup-utilities/conversor-energia/) · [Conversor de potencia](https://sailok25.github.io/dtup-utilities/conversor-potencia/) · [Conversor de almacenamiento](https://sailok25.github.io/dtup-utilities/conversor-datos/) · [Conversor de frecuencia](https://sailok25.github.io/dtup-utilities/conversor-frecuencia/) · [Conversor de ángulos](https://sailok25.github.io/dtup-utilities/conversor-angulos/)
 
 </details>
 
