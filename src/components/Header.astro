@@ -1,57 +1,57 @@
 ---
-import { Menu, X } from '@lucide/astro';
+import { Menu, X, Globe, ChevronDown } from '@lucide/astro';
 import ThemeToggle from './ThemeToggle.astro';
-import Icon from './Icon.astro';
+import SearchBox from './SearchBox.astro';
 import { logo } from '../data/logo.js';
-import { SITE, categories, toolsIn } from '../data/site.js';
+import { SITE, categories } from '../data/site.js';
 import { useI18n, alternates } from '../i18n/routes.js';
 const { lang, t, to } = useI18n(Astro.url);
 const other = alternates(Astro.url);
-const otherLang = lang === 'en' ? 'es' : 'en';
-// Accesos directos visibles en pantallas anchas.
-const quick = ['pdf', 'generadores', 'calculadoras', 'diseno'].map((id) => categories.find((c) => c.id === id));
+const current = (id) => (Astro.url.pathname === to(`${id}/`) ? 'page' : undefined);
 ---
 <header class="header">
   <div class="container bar">
-    <a class="brand" href={to('')}><img src={logo()} alt="" width="34" height="34" />{SITE.name}</a>
-    <nav class="quick">{quick.map((c) => <a href={to(`${c.id}/`)}>{t(c.name)}</a>)}</nav>
-    <div class="tools-bar">
-      <a class="btn icon-btn" href={other[otherLang]} hreflang={otherLang}>{otherLang.toUpperCase()}</a>
+    <a class="brand" href={to('')}><img src={logo()} alt="" width="32" height="32" /><span>{SITE.name}</span></a>
+    <nav class="main-nav">{categories.map((c) => <a href={to(`${c.id}/`)} aria-current={current(c.id)}>{t(c.name)}</a>)}</nav>
+    <div class="header-actions">
+      <div class="header-search"><SearchBox /></div>
       <ThemeToggle />
-      <button id="menu-button" class="btn icon-btn" type="button" aria-expanded="false" aria-controls="menu">
+      <details class="lang">
+        <summary class="btn icon-btn" aria-label={t('Idioma')}><Globe size={16} aria-hidden="true" /> {lang.toUpperCase()} <ChevronDown size={14} aria-hidden="true" /></summary>
+        <ul>
+          <li><a href={other.es} hreflang="es" aria-current={lang === 'es' ? 'true' : undefined}>Español</a></li>
+          <li><a href={other.en} hreflang="en" aria-current={lang === 'en' ? 'true' : undefined}>English</a></li>
+        </ul>
+      </details>
+      <button id="menu-button" class="btn icon-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label={t('Menú')}>
         <Menu size={18} class="open-icon" aria-hidden="true" /><X size={18} class="close-icon" aria-hidden="true" />
-        <span class="menu-label">{t('Herramientas')}</span>
       </button>
     </div>
   </div>
   <nav id="menu" class="menu" hidden>
-    <div class="container menu-grid">
-      {categories.map((c) => (
-        <details class="menu-cat">
-          <summary><Icon name={c.icon} size={18} /> {t(c.name)}</summary>
-          <ul>
-            {toolsIn(c.id).slice(0, 7).map((x) => <li><a href={to(`${x.slug}/`)}><Icon name={x.icon} size={16} /> {t(x.name)}</a></li>)}
-            <li><a class="all" href={to(`${c.id}/`)}>{t('Ver categoría')} ({toolsIn(c.id).length}) →</a></li>
-          </ul>
-        </details>
-      ))}
+    <div class="container">
+      <SearchBox />
+      <ul>{categories.map((c) => <li><a href={to(`${c.id}/`)} aria-current={current(c.id)}>{t(c.name)}</a></li>)}</ul>
     </div>
   </nav>
 </header>
 <script>
   const button = document.querySelector<HTMLButtonElement>('#menu-button')!;
   const menu = document.querySelector<HTMLElement>('#menu')!;
-  const wide = matchMedia('(min-width: 700px)');
-  // En móvil las categorías empiezan plegadas; en pantallas mayores, abiertas.
-  const sync = () => menu.querySelectorAll('details').forEach((d) => (d.open = wide.matches));
+  const language = document.querySelector<HTMLDetailsElement>('.lang')!;
   function show(open: boolean) {
     menu.hidden = !open;
     button.setAttribute('aria-expanded', String(open));
-    document.documentElement.classList.toggle('menu-open', open);
   }
-  button.addEventListener('click', () => { if (menu.hidden) sync(); show(menu.hidden); });
-  wide.addEventListener('change', sync);
+  button.addEventListener('click', () => show(menu.hidden));
+  matchMedia('(min-width: 1180px)').addEventListener('change', () => show(false));
+  document.addEventListener('click', (e) => { if (!language.contains(e.target as Node)) language.open = false; });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !menu.hidden) { show(false); button.focus(); }
+    if (e.key === 'Escape') { language.open = false; if (!menu.hidden) { show(false); button.focus(); } }
+    const typing = (e.target as HTMLElement).closest('input, textarea, select, [contenteditable]');
+    if (e.key === '/' && !typing && !e.ctrlKey && !e.metaKey) {
+      const input = [...document.querySelectorAll<HTMLInputElement>('.searchbox input')].reverse().find((i) => i.offsetParent);
+      if (input) { e.preventDefault(); input.focus(); }
+    }
   });
 </script>

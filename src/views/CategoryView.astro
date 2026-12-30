@@ -6,12 +6,17 @@ import { toolsIn } from '../data/site.js';
 import { useI18n } from '../i18n/routes.js';
 const { category } = Astro.props;
 const { lang, t } = useI18n(Astro.url);
-const names = toolsIn(category.id).map((x) => t(x.name)).join(', ');
-const title = lang === 'en' ? `Free online ${t(category.name).toLowerCase()}` : `${category.name} online gratis`;
-const description = `${t(category.description)} ${lang === 'en' ? 'Free, no sign-up' : 'Gratis y sin registro'}: ${names}.`;
+const list = toolsIn(category.id);
+const title = lang === 'en' ? `Free online ${t(category.name).toLowerCase()} tools` : `Herramientas de ${category.name.toLowerCase()} online gratis`;
+const description = `${t(category.description)} ${lang === 'en' ? 'Free, no sign-up' : 'Gratis y sin registro'}.`;
 ---
 <BaseLayout title={title} description={description}>
-  <h1><Icon name={category.icon} size={34} /> {t(category.name)}</h1>
-  <p class="muted">{t(category.description)}</p>
-  <div class="grid auto">{toolsIn(category.id).map((x) => <ToolCard tool={x} />)}</div>
+  <section class="band category-head">
+    <div class="tool-head">
+      <span class="tool-icon"><Icon name={category.icon} size={24} /></span>
+      <h1>{t(category.name)}</h1>
+    </div>
+    <p class="muted">{t(category.description)}</p>
+  </section>
+  <div class="tiles section">{list.map((x) => <ToolCard tool={x} />)}</div>
 </BaseLayout>

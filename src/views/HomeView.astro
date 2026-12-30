@@ -1,0 +1,47 @@
+---
+import { ArrowUpRight } from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SearchBox from '../components/SearchBox.astro';
+import ToolCard from '../components/ToolCard.astro';
+import Icon from '../components/Icon.astro';
+import { SITE, categories, tools, toolsIn } from '../data/site.js';
+import { useI18n } from '../i18n/routes.js';
+const { lang, t, to } = useI18n(Astro.url);
+// Utilidades visibles por categoría en la portada.
+const LIMIT = 6;
+---
+<BaseLayout
+  title={t('Utilidades online gratis')}
+  description={t('Generador de contraseñas, conversor de monedas, códigos QR, contador de texto y más utilidades gratis y sin registro.')}
+  schema={{ '@type': 'WebSite', name: SITE.name, inLanguage: lang }}
+>
+  <section class="hero band">
+    <h1>{t('La caja de herramientas del')} <em>{t('día a día')}</em>.</h1>
+    <SearchBox large id="search" />
+  </section>
+
+  <section class="section">
+    <div class="section-head"><h2>{t('Categorías')}</h2><span>{t('Explora')}</span></div>
+    <div class="categories">
+      {categories.map((c) => (
+        <a class="tile category-tile" href={to(`${c.id}/`)}>
+          <ArrowUpRight size={16} class="arrow" aria-hidden="true" />
+          <span class="tile-icon"><Icon name={c.icon} size={18} /></span>
+          <strong>{t(c.name)}</strong>
+          <span class="count">{toolsIn(c.id).length} {t('herramientas')}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><h2>{t('Todas las herramientas')}</h2><span>{tools.length} {t('herramientas')}</span></div>
+    {categories.map((c) => (
+      <div class="group">
+        <h3><a href={to(`${c.id}/`)}>{t(c.name)}</a><span>{toolsIn(c.id).length}</span></h3>
+        <div class="tiles">{toolsIn(c.id).slice(0, LIMIT).map((x) => <ToolCard tool={x} />)}</div>
+        {toolsIn(c.id).length > LIMIT && <a class="btn more" href={to(`${c.id}/`)}>{t('Ver más')} ({toolsIn(c.id).length - LIMIT})</a>}
+      </div>
+    ))}
+  </section>
+</BaseLayout>

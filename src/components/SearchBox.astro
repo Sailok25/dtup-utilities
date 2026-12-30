@@ -1,0 +1,47 @@
+---
+import { Search } from '@lucide/astro';
+import { tools } from '../data/site.js';
+import { useI18n } from '../i18n/routes.js';
+const { large = false, id } = Astro.props;
+const { t, to } = useI18n(Astro.url);
+const items = tools.map((x) => [t(x.name), t(x.description), to(`${x.slug}/`)]);
+---
+<div class:list={['searchbox', { large }]} data-items={JSON.stringify(items)}>
+  <Search size={large ? 18 : 16} aria-hidden="true" />
+  <input id={id} type="search" autocomplete="off" placeholder={large ? t('Busca una herramienta…') : t('Buscar…')} aria-label={t('Buscar herramienta')} />
+  {large && <kbd>/</kbd>}
+  <ul hidden></ul>
+  <p class="no-results" hidden>{t('No hay herramientas con ese nombre.')}</p>
+</div>
+<script>
+  const norm = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+  document.querySelectorAll<HTMLElement>('.searchbox:not([data-ready])').forEach((box) => {
+    box.dataset.ready = '1';
+    const items: string[][] = JSON.parse(box.dataset.items!);
+    const input = box.querySelector('input')!, list = box.querySelector('ul')!, none = box.querySelector('p')!;
+    const close = () => { list.hidden = none.hidden = true; };
+    function update() {
+      const q = norm(input.value.trim());
+      if (!q) return close();
+      const found = items.filter(([name, desc]) => norm(`${name} ${desc}`).includes(q))
+        .sort((a, b) => Number(norm(b[0]).includes(q)) - Number(norm(a[0]).includes(q))).slice(0, 8);
+      list.replaceChildren(...found.map(([name, desc, href]) => {
+        const li = document.createElement('li'), a = document.createElement('a');
+        a.href = href;
+        a.append(Object.assign(document.createElement('strong'), { textContent: name }), Object.assign(document.createElement('small'), { textContent: desc }));
+        li.append(a);
+        return li;
+      }));
+      list.hidden = !found.length;
+      none.hidden = !!found.length;
+    }
+    input.addEventListener('input', update);
+    input.addEventListener('focus', update);
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') list.querySelector('a')?.click();
+      if (e.key === 'ArrowDown') { e.preventDefault(); list.querySelector('a')?.focus(); }
+    });
+    box.addEventListener('keydown', (e) => { if (e.key === 'Escape') { close(); input.blur(); } });
+    box.addEventListener('focusout', (e) => { if (!box.contains(e.relatedTarget as Node)) close(); });
+  });
+</script>

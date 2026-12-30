@@ -68,14 +68,19 @@ PATHS['desarrollo/'] = 'developer-tools/';
 PATHS['finanzas/'] = 'finance/';
 for (const t of generic) PATHS[`${t.slug}/`] = `${t.en}/`;
 
-export const getLang = (current) => (current.pathname.startsWith(url('en')) ? 'en' : 'es');
+PATHS['conversores/'] = 'converters/';
+PATHS['aleatoriedad/'] = 'randomness/';
+PATHS['tiempo/'] = 'time/';
+PATHS['herramientas/'] = 'utilities/';
+
+export const getLang = (current) => (`${current.pathname}/`.startsWith(url('en/')) ? 'en' : 'es');
 export const href = (lang, path = '') => url(lang === 'en' ? `en/${PATHS[path] ?? path}` : path);
 
 // La misma página en los dos idiomas.
 export function alternates(current) {
   let path = current.pathname.slice(url().length).replace(/\/?$/, '/').replace(/^\/$/, '');
   if (getLang(current) === 'en') {
-    const en = path.replace(/^en\/?/, '');
+    const en = path.replace(/^en(\/|$)/, '');
     path = Object.keys(PATHS).find((k) => PATHS[k] === en) ?? en;
   }
   return { es: href('es', path), en: href('en', path) };

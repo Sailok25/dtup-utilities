@@ -457,3 +457,35 @@ for (const t of generic) {
   EN[t.name[0]] ??= t.name[1];
   EN[t.desc[0]] ??= t.desc[1];
 }
+
+Object.assign(EN, {
+  "Diseño": "Design",
+  "Paletas, colores, contraste y código CSS.": "Palettes, colours, contrast and CSS code.",
+  "Conversores": "Converters",
+  "Monedas, unidades, códigos y formatos.": "Currencies, units, codes and formats.",
+  "Genera, transforma y analiza texto.": "Generate, transform and analyse text.",
+  "Aleatoriedad": "Randomness",
+  "Dados, monedas y números al azar.": "Dice, coins and random numbers.",
+  "Tiempo": "Time",
+  "Fechas, horas, cronómetros y calendarios.": "Dates, hours, stopwatches and calendars.",
+  "Matemáticas, geometría y finanzas.": "Maths, geometry and finance.",
+  "Desarrollo": "Developer",
+  "PDF": "PDF",
+  "Herramientas": "Utilities",
+  "QR, imágenes y otras utilidades.": "QR, images and other utilities.",
+  "La caja de herramientas del": "The toolbox for",
+  "día a día": "everyday tasks",
+  "Busca una herramienta…": "Search for a tool…",
+  "Buscar…": "Search…",
+  "Categorías": "Categories",
+  "Explora": "Explore",
+  "herramientas": "tools",
+  "Todas las herramientas": "All tools",
+  "Otras categorías": "Other categories",
+  "Utilidades online gratis": "Free online tools",
+  "Idioma": "Language",
+  "Menú": "Menu",
+  "Intercambiar monedas": "Swap currencies",
+  "Resultado": "Result",
+  "Copiar resultado": "Copy result"
+});

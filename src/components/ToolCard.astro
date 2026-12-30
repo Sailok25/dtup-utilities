@@ -1,12 +1,13 @@
 ---
-import { url } from '../data/site.js';
+import { ArrowUpRight } from '@lucide/astro';
 import Icon from './Icon.astro';
-const { tool, extra = false } = Astro.props;
 import { useI18n } from '../i18n/routes.js';
+const { tool } = Astro.props;
 const { t, to } = useI18n(Astro.url);
 ---
-<a class:list={['card', 'tool', { extra }]} href={to(`${tool.slug}/`)} data-search={`${t(tool.name)} ${t(tool.description)}`}>
-  <Icon name={tool.icon} />
-  <span><strong>{t(tool.name)}</strong><small>{t(tool.description)}</small></span>
-  <span aria-hidden="true">›</span>
+<a class="tile" href={to(`${tool.slug}/`)}>
+  <ArrowUpRight size={16} class="arrow" aria-hidden="true" />
+  <span class="tile-icon"><Icon name={tool.icon} size={18} /></span>
+  <strong>{t(tool.name)}</strong>
+  <p>{t(tool.description)}</p>
 </a>

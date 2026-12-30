@@ -3,13 +3,22 @@ const { from = 'EUR', to = 'USD' } = Astro.props;
 import { useI18n } from '../i18n/routes.js';
 const { t } = useI18n(Astro.url);
 ---
-<label>{t("Importe")} <input id="amount" type="number" min="0" step="any" value="100" /></label>
-<div class="grid two">
-  <label>{t("De")} <select id="from" data-initial={from}></select></label>
-  <label>{t("A")} <select id="to" data-initial={to}></select></label>
+<div class="exchange">
+  <div>
+    <label>{t('Cantidad')} <input id="amount" type="number" min="0" step="any" value="100" /></label>
+    <select id="from" data-initial={from} aria-label={t('De')}></select>
+  </div>
+  <button id="swap" class="btn icon-btn" type="button" aria-label={t('Intercambiar monedas')}>⇅</button>
+  <div>
+    <span class="field-label">{t('Resultado')}</span>
+    <output id="result" class="result">{t('Cargando…')}</output>
+    <select id="to" data-initial={to} aria-label={t('A')}></select>
+  </div>
 </div>
-<output id="result" class="result">{t("Cargando…")}</output>
-<p id="date" class="muted"></p>
+<div class="exchange-foot">
+  <p id="date" class="muted"></p>
+  <button class="btn" type="button" data-copy="#result">{t('Copiar resultado')}</button>
+</div>
 <script>
 import { t, locale } from '../i18n/client.js';
   const API = 'https://api.frankfurter.dev/v1';
@@ -32,7 +41,7 @@ import { t, locale } from '../i18n/client.js';
       if (id !== request) return; // llegó una consulta más nueva
       const value = amount * (data ? data.rates[to] : 1);
       $('#result').textContent = value.toLocaleString(locale, { style: 'currency', currency: to });
-      if (data) $('#date').textContent = t('Tasa del {date} · Banco Central Europeo (vía Frankfurter)', { date: data.date });
+      if (data) $('#date').textContent = `1 ${from} = ${data.rates[to].toLocaleString(locale, { maximumFractionDigits: 4 })} ${to} · ` + t('Tasa del {date} · Banco Central Europeo (vía Frankfurter)', { date: data.date });
     } catch {
       if (id === request) $('#result').textContent = t('No se pudieron cargar las tasas.');
     }
@@ -63,6 +72,10 @@ import { t, locale } from '../i18n/client.js';
         $(select).append(...Object.entries(currencies).map(([code, name]) => new Option(`${code} - ${name}`, code)));
         $(select).value = initial;
       }
+      $('#swap').addEventListener('click', () => {
+        [$('#from').value, $('#to').value] = [$('#to').value, $('#from').value];
+        convert();
+      });
       ['#amount', '#from', '#to'].forEach((s) => $(s).addEventListener('input', convert));
       convert();
       table();
