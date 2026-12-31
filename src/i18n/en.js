@@ -596,3 +596,11 @@ Object.assign(EN, {
 Object.assign(EN, {
  "Sugerir una herramienta": "Suggest a tool"
 });
+
+Object.assign(EN, {
+ "Generadores": "Generators",
+ "Contraseñas, textos, paletas, códigos QR y más.": "Passwords, text, palettes, QR codes and more.",
+ "Colores, contraste y utilidades de diseño.": "Colours, contrast and design utilities.",
+ "Hashes, velocidad de clic y otras utilidades.": "Hashes, click speed and other utilities.",
+ "Todas las herramientas": "All tools"
+});
