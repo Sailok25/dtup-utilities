@@ -93,6 +93,8 @@ export function alternates(current) {
     const en = path.replace(/^en(\/|$)/, '');
     path = Object.keys(PATHS).find((k) => PATHS[k] === en) ?? en;
   }
+  // La página de error no tiene traducción propia: el selector lleva al inicio.
+  if (path === '404/') path = '';
   return { es: href('es', path), en: href('en', path) };
 }
 

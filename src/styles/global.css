@@ -292,3 +292,6 @@ h1 em { white-space: nowrap; }
 .pointer { position: absolute; z-index: 1; top: -4px; left: 50%; transform: translateX(-50%); border: 14px solid transparent; border-top: 26px solid var(--text); }
 .winner { font-size: 1.5rem; font-weight: 700; text-align: center; overflow-wrap: anywhere; }
 .timer.big { font-size: clamp(3.5rem, 14vw, 7rem); line-height: 1; }
+.not-found { text-align: center; padding: clamp(48px, 10vw, 120px) 0; }
+.not-found[hidden] { display: none; }
+.not-found .code { font-family: 'Instrument Serif', serif; font-size: clamp(5rem, 22vw, 10rem); line-height: 1; color: var(--accent); margin: 0; }

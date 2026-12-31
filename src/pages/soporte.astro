@@ -37,6 +37,7 @@ import { useI18n } from '../i18n/routes.js';
             <option value="">{t("Selecciona…")}</option>
             <option value="Fallo">{t("Un servicio falla")}</option>
             <option value="Consulta">{t("Consulta")}</option>
+            <option value="Sugerencia">{t("Sugerir una herramienta")}</option>
           </select>
         </label>
         <label>{t("Categoría")}
@@ -68,6 +69,8 @@ import { t, lang } from '../i18n/client.js';
     $('#tool').disabled = !list.length;
   }
   on('#category', fillTools, 'change');
+  // Desde la página 404 el motivo llega ya elegido.
+  if (new URLSearchParams(location.search).get('motivo') === 'sugerencia') $('#reason').value = 'Sugerencia';
   // En un fallo, categoría y herramienta son obligatorias.
   on('#reason', () => {
     $('#category').required = $('#tool').required = $('#reason').value === 'Fallo';

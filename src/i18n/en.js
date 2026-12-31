@@ -592,3 +592,7 @@ Object.assign(EN, {
  "Minutos de descanso largo": "Long break minutes",
  "Se acabó el tiempo.": "Time is up."
 });
+
+Object.assign(EN, {
+ "Sugerir una herramienta": "Suggest a tool"
+});

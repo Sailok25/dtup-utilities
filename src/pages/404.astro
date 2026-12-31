@@ -1,0 +1,27 @@
+---
+// GitHub Pages sirve este archivo en cualquier dirección que no exista.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { url } from '../data/site.js';
+import { href } from '../i18n/routes.js';
+
+const texts = {
+  es: ['Esta página no existe o ha sido movida.', '¿Estabas buscando una herramienta y no existe?', 'Sugiere que la añadamos aquí', 'Volver al inicio'],
+  en: ['This page does not exist or has been moved.', 'Looking for a tool that does not exist?', 'Suggest that we add it here', 'Back to home'],
+};
+---
+<BaseLayout title="404" description={texts.es[0]} noindex>
+  {Object.entries(texts).map(([lang, [title, question, suggest, home]]) => (
+    <div class="not-found" lang={lang} data-lang={lang} hidden={lang !== 'es'}>
+      <p class="code">404</p>
+      <h1>{title}</h1>
+      <p class="muted">{question} <a class="link" href={`${href(lang, 'soporte/')}?motivo=sugerencia`}>{suggest}</a>.</p>
+      <p><a class="btn primary" href={href(lang, '')}>{home}</a></p>
+    </div>
+  ))}
+  <script is:inline define:vars={{ prefix: url('en/') }}>
+    // Las direcciones de la versión inglesa muestran el texto en inglés.
+    if (`${location.pathname}/`.startsWith(prefix)) {
+      document.querySelectorAll('.not-found').forEach((box) => (box.hidden = box.dataset.lang !== 'en'));
+    }
+  </script>
+</BaseLayout>
