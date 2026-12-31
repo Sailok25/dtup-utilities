@@ -13,7 +13,7 @@
 </p>
 
 <h3 align="center">
-  <a href="https://sailok25.github.io/dtup-utilities/">Abrir la web</a> · <a href="#-herramientas">Herramientas</a> · <a href="#-probar-en-tu-ordenador">Probar en local</a> · <a href="https://sailok25.github.io/dtup-utilities/soporte/">Soporte</a> · <a href="README.md">English</a>
+  <a href="https://sailok25.github.io/dtup-utilities/">Abrir la web</a> · <a href="#-herramientas">Herramientas</a> · <a href="#-colabora">Colabora</a> · <a href="https://sailok25.github.io/dtup-utilities/soporte/">Soporte</a> · <a href="README.md">English</a>
 </h3>
 
 <p align="center">
@@ -25,7 +25,7 @@
 
 ## ✨ Características
 
-- **105 herramientas** en 9 categorías, con buscador instantáneo (pulsa `/`).
+- **133 herramientas** en 10 categorías, con buscador instantáneo (pulsa `/`).
 - **Privacidad:** los archivos y textos se procesan en tu navegador. El conversor de monedas consulta las tasas en [Frankfurter](https://frankfurter.dev) y el formulario de soporte se envía mediante [FormSubmit](https://formsubmit.co). Imágenes, audio y vídeo se convierten en tu dispositivo ([componentes de terceros](THIRD_PARTY_NOTICES.md)).
 - **Español e inglés**, tema claro y oscuro, y diseño adaptado a móvil, tablet y escritorio.
 
@@ -40,10 +40,10 @@
 </details>
 
 <details>
-<summary>🔁 <strong>Conversores</strong> (18)</summary>
+<summary>🔁 <strong>Conversores</strong> (19)</summary>
 <br>
 
-[Conversor de Imágenes](https://sailok25.github.io/dtup-utilities/convertir-imagen/) · [Conversor de Audio](https://sailok25.github.io/dtup-utilities/convertir-audio/) · [Conversor de Vídeo](https://sailok25.github.io/dtup-utilities/convertir-video/) · [Código Morse](https://sailok25.github.io/dtup-utilities/morse/) · [Texto a Binario](https://sailok25.github.io/dtup-utilities/binario/) · [Código César](https://sailok25.github.io/dtup-utilities/cesar/) · [Código Atbash](https://sailok25.github.io/dtup-utilities/atbash/) · [Idioma de la P](https://sailok25.github.io/dtup-utilities/idioma-p/) · [Texto a Braille](https://sailok25.github.io/dtup-utilities/braille/) · [Conversor de Monedas](https://sailok25.github.io/dtup-utilities/monedas/) · [Conversor de Unidades](https://sailok25.github.io/dtup-utilities/unidades/) · [Números Romanos](https://sailok25.github.io/dtup-utilities/numeros-romanos/) · [Conversor de presión](https://sailok25.github.io/dtup-utilities/conversor-presion/) · [Conversor de energía](https://sailok25.github.io/dtup-utilities/conversor-energia/) · [Conversor de potencia](https://sailok25.github.io/dtup-utilities/conversor-potencia/) · [Conversor de almacenamiento](https://sailok25.github.io/dtup-utilities/conversor-datos/) · [Conversor de frecuencia](https://sailok25.github.io/dtup-utilities/conversor-frecuencia/) · [Conversor de ángulos](https://sailok25.github.io/dtup-utilities/conversor-angulos/)
+[Conversor de Imágenes](https://sailok25.github.io/dtup-utilities/convertir-imagen/) · [Conversor de Audio](https://sailok25.github.io/dtup-utilities/convertir-audio/) · [Conversor de Vídeo](https://sailok25.github.io/dtup-utilities/convertir-video/) · [Código Morse](https://sailok25.github.io/dtup-utilities/morse/) · [Texto a Binario](https://sailok25.github.io/dtup-utilities/binario/) · [Código César](https://sailok25.github.io/dtup-utilities/cesar/) · [Código Atbash](https://sailok25.github.io/dtup-utilities/atbash/) · [Idioma de la P](https://sailok25.github.io/dtup-utilities/idioma-p/) · [Texto a Braille](https://sailok25.github.io/dtup-utilities/braille/) · [Conversor de Monedas](https://sailok25.github.io/dtup-utilities/monedas/) · [Conversor de Unidades](https://sailok25.github.io/dtup-utilities/unidades/) · [Números Romanos](https://sailok25.github.io/dtup-utilities/numeros-romanos/) · [Conversor de presión](https://sailok25.github.io/dtup-utilities/conversor-presion/) · [Conversor de energía](https://sailok25.github.io/dtup-utilities/conversor-energia/) · [Conversor de potencia](https://sailok25.github.io/dtup-utilities/conversor-potencia/) · [Conversor de almacenamiento](https://sailok25.github.io/dtup-utilities/conversor-datos/) · [Conversor de frecuencia](https://sailok25.github.io/dtup-utilities/conversor-frecuencia/) · [Conversor de ángulos](https://sailok25.github.io/dtup-utilities/conversor-angulos/) · [HEIC a JPG](https://sailok25.github.io/dtup-utilities/heic-a-jpg/)
 
 </details>
 
@@ -56,18 +56,18 @@
 </details>
 
 <details>
-<summary>🎲 <strong>Aleatoriedad</strong> (5)</summary>
+<summary>🎲 <strong>Aleatoriedad</strong> (6)</summary>
 <br>
 
-[Simulador de Dados](https://sailok25.github.io/dtup-utilities/dado/) · [Cara o Cruz](https://sailok25.github.io/dtup-utilities/cara-o-cruz/) · [Bola 8 Mágica](https://sailok25.github.io/dtup-utilities/bola-8/) · [Números Aleatorios](https://sailok25.github.io/dtup-utilities/numeros/) · [Generador de UUID](https://sailok25.github.io/dtup-utilities/generador-uuid/)
+[Simulador de Dados](https://sailok25.github.io/dtup-utilities/dado/) · [Cara o Cruz](https://sailok25.github.io/dtup-utilities/cara-o-cruz/) · [Bola 8 Mágica](https://sailok25.github.io/dtup-utilities/bola-8/) · [Números Aleatorios](https://sailok25.github.io/dtup-utilities/numeros/) · [Generador de UUID](https://sailok25.github.io/dtup-utilities/generador-uuid/) · [Ruleta y Sorteo](https://sailok25.github.io/dtup-utilities/ruleta/)
 
 </details>
 
 <details>
-<summary>⏱️ <strong>Tiempo</strong> (11)</summary>
+<summary>⏱️ <strong>Tiempo</strong> (12)</summary>
 <br>
 
-[Fechas y Timestamps](https://sailok25.github.io/dtup-utilities/fechas/) · [Timestamps de Discord](https://sailok25.github.io/dtup-utilities/timestamps-discord/) · [Calendario Anual](https://sailok25.github.io/dtup-utilities/calendario/) · [Cronómetro y Temporizador](https://sailok25.github.io/dtup-utilities/cronometro/) · [Conversor de tiempo](https://sailok25.github.io/dtup-utilities/conversor-tiempo/) · [Calculadora de Edad](https://sailok25.github.io/dtup-utilities/calculadora-edad/) · [Diferencia entre Fechas](https://sailok25.github.io/dtup-utilities/diferencia-entre-fechas/) · [Sumar o Restar Días](https://sailok25.github.io/dtup-utilities/sumar-dias/) · [Número de Semana](https://sailok25.github.io/dtup-utilities/numero-de-semana/) · [Calculadora de Horas Trabajadas](https://sailok25.github.io/dtup-utilities/horas-trabajadas/) · [Conversor de Zonas Horarias](https://sailok25.github.io/dtup-utilities/conversor-zonas-horarias/)
+[Fechas y Timestamps](https://sailok25.github.io/dtup-utilities/fechas/) · [Timestamps de Discord](https://sailok25.github.io/dtup-utilities/timestamps-discord/) · [Calendario Anual](https://sailok25.github.io/dtup-utilities/calendario/) · [Cronómetro y Temporizador](https://sailok25.github.io/dtup-utilities/cronometro/) · [Conversor de tiempo](https://sailok25.github.io/dtup-utilities/conversor-tiempo/) · [Calculadora de Edad](https://sailok25.github.io/dtup-utilities/calculadora-edad/) · [Diferencia entre Fechas](https://sailok25.github.io/dtup-utilities/diferencia-entre-fechas/) · [Sumar o Restar Días](https://sailok25.github.io/dtup-utilities/sumar-dias/) · [Número de Semana](https://sailok25.github.io/dtup-utilities/numero-de-semana/) · [Calculadora de Horas Trabajadas](https://sailok25.github.io/dtup-utilities/horas-trabajadas/) · [Conversor de Zonas Horarias](https://sailok25.github.io/dtup-utilities/conversor-zonas-horarias/) · [Temporizador Pomodoro](https://sailok25.github.io/dtup-utilities/pomodoro/)
 
 </details>
 
@@ -80,18 +80,26 @@
 </details>
 
 <details>
-<summary>💻 <strong>Desarrollo</strong> (15)</summary>
+<summary>💻 <strong>Desarrollo</strong> (21)</summary>
 <br>
 
-[Formateador JSON](https://sailok25.github.io/dtup-utilities/formateador-json/) · [Minificador JSON](https://sailok25.github.io/dtup-utilities/minificador-json/) · [Escapar JSON](https://sailok25.github.io/dtup-utilities/escapar-json/) · [Base64](https://sailok25.github.io/dtup-utilities/base64/) · [Codificador de URL](https://sailok25.github.io/dtup-utilities/codificar-url/) · [Entidades HTML](https://sailok25.github.io/dtup-utilities/entidades-html/) · [Decodificador JWT](https://sailok25.github.io/dtup-utilities/decodificador-jwt/) · [Generador HMAC](https://sailok25.github.io/dtup-utilities/generador-hmac/) · [CSV a JSON](https://sailok25.github.io/dtup-utilities/csv-a-json/) · [JSON a CSV](https://sailok25.github.io/dtup-utilities/json-a-csv/) · [CSV a TSV](https://sailok25.github.io/dtup-utilities/csv-a-tsv/) · [Transponer Tabla](https://sailok25.github.io/dtup-utilities/transponer-csv/) · [CSV a Tabla Markdown](https://sailok25.github.io/dtup-utilities/csv-a-tabla-markdown/) · [JSON a YAML](https://sailok25.github.io/dtup-utilities/json-a-yaml/) · [YAML a JSON](https://sailok25.github.io/dtup-utilities/yaml-a-json/)
+[Formateador JSON](https://sailok25.github.io/dtup-utilities/formateador-json/) · [Minificador JSON](https://sailok25.github.io/dtup-utilities/minificador-json/) · [Escapar JSON](https://sailok25.github.io/dtup-utilities/escapar-json/) · [Base64](https://sailok25.github.io/dtup-utilities/base64/) · [Codificador de URL](https://sailok25.github.io/dtup-utilities/codificar-url/) · [Entidades HTML](https://sailok25.github.io/dtup-utilities/entidades-html/) · [Decodificador JWT](https://sailok25.github.io/dtup-utilities/decodificador-jwt/) · [Generador HMAC](https://sailok25.github.io/dtup-utilities/generador-hmac/) · [CSV a JSON](https://sailok25.github.io/dtup-utilities/csv-a-json/) · [JSON a CSV](https://sailok25.github.io/dtup-utilities/json-a-csv/) · [CSV a TSV](https://sailok25.github.io/dtup-utilities/csv-a-tsv/) · [Transponer Tabla](https://sailok25.github.io/dtup-utilities/transponer-csv/) · [CSV a Tabla Markdown](https://sailok25.github.io/dtup-utilities/csv-a-tabla-markdown/) · [JSON a YAML](https://sailok25.github.io/dtup-utilities/json-a-yaml/) · [YAML a JSON](https://sailok25.github.io/dtup-utilities/yaml-a-json/) · [Formatear HTML](https://sailok25.github.io/dtup-utilities/formatear-html/) · [Formatear CSS](https://sailok25.github.io/dtup-utilities/formatear-css/) · [Formatear JavaScript](https://sailok25.github.io/dtup-utilities/formatear-javascript/) · [Formatear SQL](https://sailok25.github.io/dtup-utilities/formatear-sql/) · [Probador de Expresiones Regulares](https://sailok25.github.io/dtup-utilities/probador-regex/) · [Vista Previa de Markdown](https://sailok25.github.io/dtup-utilities/vista-previa-markdown/)
 
 </details>
 
 <details>
-<summary>📄 <strong>PDF</strong> (3)</summary>
+<summary>🎬 <strong>Multimedia</strong> (13)</summary>
 <br>
 
-[Unir PDF](https://sailok25.github.io/dtup-utilities/unir-pdf/) · [Extraer Páginas PDF](https://sailok25.github.io/dtup-utilities/extraer-paginas-pdf/) · [Rotar PDF](https://sailok25.github.io/dtup-utilities/rotar-pdf/)
+[Comprimir Imagen](https://sailok25.github.io/dtup-utilities/comprimir-imagen/) · [Redimensionar Imagen](https://sailok25.github.io/dtup-utilities/redimensionar-imagen/) · [Recortar Imagen](https://sailok25.github.io/dtup-utilities/recortar-imagen/) · [Girar y Voltear Imagen](https://sailok25.github.io/dtup-utilities/girar-imagen/) · [Marca de Agua en Imagen](https://sailok25.github.io/dtup-utilities/marca-de-agua-imagen/) · [Quitar Metadatos](https://sailok25.github.io/dtup-utilities/quitar-metadatos/) · [Recortar Audio](https://sailok25.github.io/dtup-utilities/recortar-audio/) · [Recortar Vídeo](https://sailok25.github.io/dtup-utilities/recortar-video/) · [Comprimir Vídeo](https://sailok25.github.io/dtup-utilities/comprimir-video/) · [Quitar Sonido de un Vídeo](https://sailok25.github.io/dtup-utilities/quitar-audio-de-video/) · [Unir Audios](https://sailok25.github.io/dtup-utilities/unir-audios/) · [Grabar Pantalla](https://sailok25.github.io/dtup-utilities/grabar-pantalla/) · [Grabadora de Voz](https://sailok25.github.io/dtup-utilities/grabar-voz/)
+
+</details>
+
+<details>
+<summary>📄 <strong>PDF</strong> (9)</summary>
+<br>
+
+[Unir PDF](https://sailok25.github.io/dtup-utilities/unir-pdf/) · [Extraer Páginas PDF](https://sailok25.github.io/dtup-utilities/extraer-paginas-pdf/) · [Rotar PDF](https://sailok25.github.io/dtup-utilities/rotar-pdf/) · [Imágenes a PDF](https://sailok25.github.io/dtup-utilities/jpg-a-pdf/) · [PDF a JPG](https://sailok25.github.io/dtup-utilities/pdf-a-jpg/) · [Organizar Páginas PDF](https://sailok25.github.io/dtup-utilities/organizar-paginas-pdf/) · [Numerar Páginas PDF](https://sailok25.github.io/dtup-utilities/numerar-paginas-pdf/) · [Marca de Agua en PDF](https://sailok25.github.io/dtup-utilities/marca-de-agua-pdf/) · [Firmar PDF](https://sailok25.github.io/dtup-utilities/firmar-pdf/)
 
 </details>
 
@@ -103,22 +111,17 @@
 
 </details>
 
-## 🚀 Probar en tu ordenador
+## 🤝 Colabora
 
-Necesitas [Node.js](https://nodejs.org) 22.12 o superior.
+Toda ayuda es bienvenida, desde corregir una errata hasta crear una herramienta.
 
-```sh
-git clone https://github.com/Sailok25/dtup-utilities.git
-cd dtup-utilities
-npm install
-npm run dev
-```
-
-En PowerShell de Windows, usa `npm.cmd` si la ejecución de scripts está desactivada.
+- 💡 **¿Tienes una idea?** [Propón una herramienta](https://github.com/Sailok25/dtup-utilities/issues/new?template=new-tool.yml).
+- 🐛 **¿Has visto un fallo?** [Repórtalo](https://github.com/Sailok25/dtup-utilities/issues/new?template=bug-report.yml).
+- 🛠️ **¿Quieres programarla tú?** Lee la [guía para colaborar](CONTRIBUTING.md) (en inglés) y abre un pull request.
 
 ## 📬 Contacto
 
-¿Has visto un fallo o echas de menos una herramienta? Usa el [formulario de soporte](https://sailok25.github.io/dtup-utilities/soporte/) o [abre un issue](https://github.com/Sailok25/dtup-utilities/issues).
+¿No tienes cuenta de GitHub? Usa el [formulario de soporte](https://sailok25.github.io/dtup-utilities/soporte/).
 
 ---
 

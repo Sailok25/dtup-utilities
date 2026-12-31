@@ -1,0 +1,39 @@
+---
+// Interfaz común de las herramientas que trabajan con archivos (src/filetools).
+import { useI18n } from '../i18n/routes.js';
+const { tool } = Astro.props;
+const { lang, t } = useI18n(Astro.url);
+const i = lang === 'en' ? 1 : 0;
+---
+<div class="converter" id="filetool" data-slug={tool.slug}>
+  <label class="drop">
+    <input type="file" accept={tool.accept} multiple={tool.multiple} class="sr" />
+    <strong>{t(tool.multiple ? 'Elige archivos o arrástralos aquí' : 'Elige un archivo o arrástralo aquí')}</strong>
+    <span class="muted">{tool.accept.startsWith('.') ? tool.accept.toUpperCase().replaceAll(',', ' · ').replaceAll('.', '') : t(tool.desc[0])}</span>
+  </label>
+  <ul class="files"></ul>
+  <div class="stage"></div>
+  {tool.fields.length > 0 && (
+    <div class="fields">
+      {tool.fields.map((f) => (
+        <label>{f.label[i]}
+          {f.type === 'select' ? <select name={f.id}>{f.options.map(([v, l]) => <option value={v} selected={v === f.value}>{l[i]}</option>)}</select>
+            : <input name={f.id} type={f.type} value={f.value} />}
+        </label>
+      ))}
+    </div>
+  )}
+  <div class="actions">
+    <button type="button" class="btn primary go" disabled>{t(tool.action ?? 'Procesar')}</button>
+    <button type="button" class="btn cancel" hidden>{t('Cancelar')}</button>
+  </div>
+  <progress max="1" hidden></progress>
+  <p class="status" role="status"></p>
+  <ul class="files results"></ul>
+  <button type="button" class="btn all" hidden>{t('Descargar todo')}</button>
+  <p class="muted small">{t('Tus archivos no se suben a ningún servidor.')}</p>
+  {tool.engine && <p class="muted small">{t('La primera vez se descarga el motor de conversión (unos 32 MB).')} <a href="https://github.com/ffmpegwasm/ffmpeg.wasm" rel="noopener">FFmpeg</a> (GPL).</p>}
+</div>
+<script>
+  import '../scripts/filetool.js';
+</script>

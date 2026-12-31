@@ -1,0 +1,19 @@
+---
+import { useI18n } from '../i18n/routes.js';
+const { lang, t } = useI18n(Astro.url);
+const sample = lang === 'en' ? 'Ana\nLuis\nMarta\nPablo\nLucía' : 'Ana\nLuis\nMarta\nPablo\nLucía';
+---
+<div class="converter" id="wheel">
+  <div class="md">
+    <div class="wheel-box"><span class="pointer" aria-hidden="true"></span><canvas width="600" height="600" aria-hidden="true"></canvas></div>
+    <label>{t('Opciones (una por línea)')} <textarea rows="12">{sample}</textarea></label>
+  </div>
+  <div class="actions">
+    <button type="button" class="btn primary spin">{t('Girar la ruleta')}</button>
+    <button type="button" class="btn drop-winner" disabled>{t('Quitar el ganador')}</button>
+  </div>
+  <p class="status winner" role="status"></p>
+</div>
+<script>
+  import '../scripts/wheel.js';
+</script>

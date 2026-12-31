@@ -1,0 +1,21 @@
+---
+import { useI18n } from '../i18n/routes.js';
+const { t } = useI18n(Astro.url);
+const modes = [['work', 'Concentración', 'Minutos de concentración', 25], ['short', 'Descanso corto', 'Minutos de descanso corto', 5], ['long', 'Descanso largo', 'Minutos de descanso largo', 15]];
+---
+<div class="converter" id="pomodoro">
+  <div class="actions">{modes.map(([id, name]) => <button type="button" class="btn mode" data-mode={id}>{t(name)}</button>)}</div>
+  <p class="timer big">25:00</p>
+  <progress max="1" value="0"></progress>
+  <div class="actions">
+    <button type="button" class="btn primary toggle">{t('Empezar')}</button>
+    <button type="button" class="btn reset">{t('Reiniciar')}</button>
+    <button type="button" class="btn skip">{t('Saltar')}</button>
+  </div>
+  <p class="status" role="status"></p>
+  <p class="muted count-done"></p>
+  <div class="fields">{modes.map(([id, , label, value]) => <label>{t(label)} <input type="number" min="1" max="180" name={id} value={value} /></label>)}</div>
+</div>
+<script>
+  import '../scripts/pomodoro.js';
+</script>

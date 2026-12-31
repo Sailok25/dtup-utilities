@@ -1,4 +1,5 @@
 import generic from '../tools/index.js';
+import filetools from '../filetools/index.js';
 
 // Textos SEO de cada herramienta. Edítalos para mejorarlos.
 export const SEO = {
@@ -238,4 +239,9 @@ const HOW = 'Rellena los campos: el resultado se actualiza al momento y puedes c
 for (const t of generic) SEO[t.slug] = {
   title: `${t.name[0]} online gratis`, description: `${t.desc[0]} Gratis y sin registro.`, about: `${t.desc[0]} ${t.info[0]}`, how: HOW,
   question: '¿Se envían mis datos a un servidor?', answer: 'No. El cálculo se hace en tu navegador.',
+};
+
+for (const t of filetools) SEO[t.slug] = {
+  title: `${t.name[0]} online gratis`, description: `${t.desc[0]} Gratis y sin registro.`, about: t.about[0], how: '',
+  question: t.faq[0]?.[0], answer: t.faq[0]?.[1],
 };

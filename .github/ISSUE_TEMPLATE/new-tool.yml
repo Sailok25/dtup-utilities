@@ -14,7 +14,7 @@ body:
     id: category
     attributes:
       label: Category
-      options: [Design, Converters, Text, Randomness, Time, Calculators, Developer, PDF, Utilities, Other]
+      options: [Design, Converters, Text, Randomness, Time, Calculators, Developer, Media, PDF, Utilities, Other]
     validations:
       required: true
   - type: textarea

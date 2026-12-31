@@ -1,0 +1,22 @@
+---
+import CopyButton from './CopyButton.astro';
+import { useI18n } from '../i18n/routes.js';
+const { lang, t } = useI18n(Astro.url);
+const sample = lang === 'en'
+  ? '# Title\n\nWrite **bold**, *italic* and [links](https://example.com).\n\n- One\n- Two\n\n| A | B |\n|---|---|\n| 1 | 2 |'
+  : '# Título\n\nEscribe en **negrita**, *cursiva* y con [enlaces](https://example.com).\n\n- Uno\n- Dos\n\n| A | B |\n|---|---|\n| 1 | 2 |';
+---
+<div class="converter" id="markdown">
+  <div class="md">
+    <label>Markdown <textarea id="md-in" rows="14" spellcheck="false">{sample}</textarea></label>
+    <div><span>{t('Vista previa')}</span><div id="md-out" class="md-out"></div></div>
+  </div>
+  <textarea id="md-html" hidden readonly></textarea>
+  <div class="actions">
+    <CopyButton target="#md-html" />
+    <button type="button" class="btn" id="md-save">{t('Descargar HTML')}</button>
+  </div>
+</div>
+<script>
+  import '../scripts/markdown.js';
+</script>

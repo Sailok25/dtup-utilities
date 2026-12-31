@@ -1,3 +1,4 @@
+import filetools from '../filetools/index.js';
 import generic from '../tools/index.js';
 
 export const SEO_EN = {
@@ -237,4 +238,9 @@ for (const t of generic) SEO_EN[t.slug] = {
   title: `Free online ${t.name[1]}`, description: `${t.desc[1]} Free, no sign-up.`, about: `${t.desc[1]} ${t.info[1]}`,
   how: 'Fill in the fields: the result updates instantly and you can copy it.',
   question: 'Is my data sent to a server?', answer: 'No. Everything is calculated in your browser.',
+};
+
+for (const t of filetools) SEO_EN[t.slug] = {
+  title: `${t.name[1]} online free`, description: `${t.desc[1]} Free, no sign-up.`, about: t.about[1], how: '',
+  question: t.faq[0]?.[2], answer: t.faq[0]?.[3],
 };

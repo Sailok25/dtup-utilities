@@ -1,16 +1,18 @@
 ---
 // "Cómo funciona" y preguntas frecuentes de una utilidad.
 import { useI18n } from '../i18n/routes.js';
+import filetools from '../filetools/index.js';
 const { slug, fallback } = Astro.props;
 const { lang, t } = useI18n(Astro.url);
 const guides = import.meta.glob('../data/guides/*.js', { eager: true, import: 'default' });
 const guide = guides[`../data/guides/${slug}.js`]?.[lang];
-const faqs = guide?.faqs ?? [[fallback.question, fallback.answer]];
+const own = filetools.find((x) => x.slug === slug)?.faq.map((f) => f.slice(lang === 'en' ? 2 : 0).slice(0, 2));
+const faqs = guide?.faqs ?? (own?.length ? own : [[fallback.question, fallback.answer]]);
 ---
 <section class="card block">
   <h2>{t('Cómo funciona')}</h2>
   <p class="muted">{guide?.about ?? fallback.about ?? fallback.how}</p>
-  {!guide && fallback.about && <p class="muted">{fallback.how}</p>}
+  {!guide && fallback.about && fallback.how && <p class="muted">{fallback.how}</p>}
   {guide && <ol class="steps">{guide.steps.map((step) => <li>{step}</li>)}</ol>}
 </section>
 <section class="card block">

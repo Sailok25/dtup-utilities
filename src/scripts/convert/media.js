@@ -72,6 +72,22 @@ export async function convertMedia(file, to, kind, onProgress) {
   }
 }
 
+// Ejecución libre: build recibe los nombres de entrada y el de salida.
+export async function runFFmpeg(files, to, build, onProgress) {
+  ready ??= load().catch((e) => { ready = undefined; throw e; });
+  await ready;
+  const inputs = files.map((file, i) => `in${i}.${(file.name.split('.').pop() || 'bin').replace(/\W/g, '')}`);
+  const output = `out.${to}`;
+  report = onProgress;
+  try {
+    for (const [i, file] of files.entries()) await ffmpeg.writeFile(inputs[i], new Uint8Array(await file.arrayBuffer()));
+    if ((await ffmpeg.exec(build(inputs, output))) !== 0) throw new Error('ffmpeg');
+    return new Blob([await ffmpeg.readFile(output)], { type: MIME[to] });
+  } finally {
+    for (const name of [...inputs, output]) await ffmpeg.deleteFile(name).catch(() => {});
+  }
+}
+
 export function cancelMedia() {
   ffmpeg?.terminate();
   ready = undefined;

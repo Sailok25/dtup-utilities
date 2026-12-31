@@ -1,7 +1,7 @@
 // Cada formato se codifica de nuevo a partir de los píxeles.
 const TYPES = { jpg: 'image/jpeg', png: 'image/png', webp: 'image/webp', gif: 'image/gif', bmp: 'image/bmp', ico: 'image/x-icon', tiff: 'image/tiff', pdf: 'application/pdf' };
 
-async function decode(file) {
+export async function decode(file) {
   try {
     return await createImageBitmap(file);
   } catch {

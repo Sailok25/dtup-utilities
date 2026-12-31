@@ -2,13 +2,14 @@
 // Genera las páginas de categoría y las utilidades definidas en src/tools.
 import CategoryView from '../views/CategoryView.astro';
 import ToolPage from '../components/ToolPage.astro';
+import filetools from '../filetools/index.js';
 import { categories } from '../data/site.js';
 import generic from '../tools/index.js';
 
 export function getStaticPaths() {
   return [
     ...categories.map((c) => ({ params: { category: c.id }, props: { category: c } })),
-    ...generic.map((tool) => ({ params: { category: tool.slug }, props: { tool } })),
+    ...[...generic, ...filetools].map((tool) => ({ params: { category: tool.slug }, props: { tool } })),
   ];
 }
 const { category, tool } = Astro.props;

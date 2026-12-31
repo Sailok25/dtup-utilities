@@ -1,7 +1,14 @@
 ---
 import ToolLayout from '../layouts/ToolLayout.astro';
 import GenericTool from './GenericTool.astro';
+import FileTool from './FileTool.astro';
+import Recorder from './Recorder.astro';
+import Markdown from './Markdown.astro';
+import Wheel from './Wheel.astro';
+import Pomodoro from './Pomodoro.astro';
+const views = { file: FileTool, recorder: Recorder, markdown: Markdown, wheel: Wheel, pomodoro: Pomodoro };
+const View = views[Astro.props.tool.view] ?? GenericTool;
 ---
 <ToolLayout slug={Astro.props.tool.slug}>
-  <GenericTool tool={Astro.props.tool} />
+  <View tool={Astro.props.tool} />
 </ToolLayout>

@@ -1,0 +1,24 @@
+---
+import { useI18n } from '../i18n/routes.js';
+const { tool } = Astro.props;
+const { t } = useI18n(Astro.url);
+---
+<div class="converter" id="recorder" data-mode={tool.mode}>
+  {tool.mode === 'screen' && <label><input type="checkbox" id="mic" /> {t('Grabar también el micrófono')}</label>}
+  <p class="timer">0:00</p>
+  <div class="actions">
+    <button type="button" class="btn primary start">{t('Empezar a grabar')}</button>
+    <button type="button" class="btn stop" disabled>{t('Detener')}</button>
+  </div>
+  <p class="status" role="status"></p>
+  <div class="take" hidden>
+    {tool.mode === 'screen' ? <video controls class="player"></video> : <audio controls class="player"></audio>}
+    <div class="actions">
+      <button type="button" class="btn primary save">{t('Descargar')}</button>
+    </div>
+  </div>
+  <p class="muted small">{t('La grabación no sale de tu navegador.')}</p>
+</div>
+<script>
+  import '../scripts/recorder.js';
+</script>

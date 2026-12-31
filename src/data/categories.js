@@ -7,6 +7,7 @@ export const categories = [
   { id: 'tiempo', name: 'Tiempo', icon: 'Timer', description: 'Fechas, horas, cronómetros y calendarios.' },
   { id: 'calculadoras', name: 'Calculadoras', icon: 'Calculator', description: 'Matemáticas, geometría y finanzas.' },
   { id: 'desarrollo', name: 'Desarrollo', icon: 'Code', description: 'JSON, codificación y conversión de datos.' },
+  { id: 'multimedia', name: 'Multimedia', icon: 'Clapperboard', description: 'Edita imágenes, audio y vídeo.' },
   { id: 'pdf', name: 'PDF', icon: 'FileText', description: 'Une, divide y gira documentos PDF.' },
   { id: 'herramientas', name: 'Herramientas', icon: 'Wrench', description: 'QR, imágenes y otras utilidades.' },
 ];

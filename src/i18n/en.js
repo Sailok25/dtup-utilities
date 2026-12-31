@@ -1,4 +1,5 @@
 import generic from '../tools/index.js';
+import filetools from '../filetools/index.js';
 
 // Traducciones: texto en español → inglés.
 export const EN = {
@@ -453,7 +454,7 @@ export const EN = {
   "Estos términos pueden actualizarse. La fecha de arriba indica la versión vigente.": "These terms may be updated. The date above shows the current version."
 };
 
-for (const t of generic) {
+for (const t of [...generic, ...filetools]) {
   EN[t.name[0]] ??= t.name[1];
   EN[t.desc[0]] ??= t.desc[1];
 }
@@ -515,4 +516,79 @@ Object.assign(EN, {
  "Entrada: JPG, PNG, WEBP, GIF, BMP, SVG, AVIF e ICO. De un GIF animado se usa el primer fotograma.": "Input: JPG, PNG, WEBP, GIF, BMP, SVG, AVIF and ICO. Only the first frame of an animated GIF is used.",
  "Acepta audio y vídeo (se extrae el sonido). El MP4 lleva el audio sobre una imagen negra.": "Accepts audio and video (the sound is extracted). MP4 puts the audio over a black picture.",
  "Convertir vídeo en el navegador es lento: empieza con archivos cortos.": "Converting video in the browser is slow: start with short files."
+});
+
+Object.assign(EN, {
+ "Elige un archivo o arrástralo aquí": "Choose a file or drop it here",
+ "Procesar": "Process",
+ "Subir": "Move up",
+ "Bajar": "Move down",
+ "Descargar todo": "Download all",
+ "No se pudo reducir más.": "Could not be made smaller.",
+ "No se pudo abrir el archivo.": "Could not open the file.",
+ "No se pudo procesar. Comprueba que el archivo sea válido.": "Could not process it. Check that the file is valid.",
+ "Multimedia": "Media",
+ "Edita imágenes, audio y vídeo.": "Edit images, audio and video.",
+ "Indica un ancho o un alto.": "Enter a width or a height.",
+ "El máximo es 12000 píxeles por lado.": "The maximum is 12000 pixels per side.",
+ "Marca primero la zona a recortar.": "Mark the area to crop first.",
+ "Escribe el texto de la marca de agua.": "Type the watermark text.",
+ "Ese archivo no es HEIC.": "That file is not HEIC."
+});
+
+Object.assign(EN, {
+ "No se pudo leer el PDF. Comprueba que no tenga contraseña.": "Could not read the PDF. Check it has no password.",
+ "Usa solo letras latinas, números y signos habituales.": "Use only Latin letters, numbers and common symbols.",
+ "El máximo son 100 páginas por archivo.": "The maximum is 100 pages per file.",
+ "Deja al menos una página.": "Keep at least one page.",
+ "Dibuja o sube primero tu firma.": "Draw or upload your signature first.",
+ "Toca la página donde quieres la firma.": "Tap the page where you want the signature.",
+ "Se muestran las primeras 100 páginas; el resto no se incluirá.": "Only the first 100 pages are shown; the rest will not be included.",
+ "Página": "Page",
+ "Girar": "Rotate",
+ "Firma": "Signature",
+ "1. Dibuja tu firma o sube una imagen (mejor con fondo transparente).": "1. Draw your signature or upload an image (ideally with a transparent background).",
+ "2. Toca la página donde quieres colocarla.": "2. Tap the page where you want it.",
+ "Borrar firma": "Clear signature",
+ "Tamaño de la firma": "Signature size"
+});
+
+Object.assign(EN, {
+ "Escribe el tiempo en segundos o como minutos:segundos.": "Enter the time in seconds or as minutes:seconds.",
+ "El final debe ser posterior al inicio.": "The end must come after the start.",
+ "Marcar inicio": "Mark start",
+ "Marcar final": "Mark end",
+ "Grabar también el micrófono": "Also record the microphone",
+ "Empezar a grabar": "Start recording",
+ "Detener": "Stop",
+ "La grabación no sale de tu navegador.": "The recording never leaves your browser.",
+ "Tu navegador no permite esta grabación.": "Your browser does not allow this recording.",
+ "Grabando…": "Recording…",
+ "No se pudo grabar. Revisa los permisos del navegador.": "Could not record. Check the browser permissions.",
+ "Elige al menos dos archivos.": "Choose at least two files."
+});
+
+Object.assign(EN, {
+ "Vista previa": "Preview",
+ "Descargar HTML": "Download HTML"
+});
+
+Object.assign(EN, {
+ "Opciones (una por línea)": "Options (one per line)",
+ "Girar la ruleta": "Spin the wheel",
+ "Quitar el ganador": "Remove the winner",
+ "Ganador: {name}": "Winner: {name}",
+ "Escribe al menos dos opciones.": "Type at least two options.",
+ "Concentración": "Focus",
+ "Descanso corto": "Short break",
+ "Descanso largo": "Long break",
+ "Empezar": "Start",
+ "Pausar": "Pause",
+ "Reiniciar": "Reset",
+ "Saltar": "Skip",
+ "Pomodoros completados: {n}": "Pomodoros completed: {n}",
+ "Minutos de concentración": "Focus minutes",
+ "Minutos de descanso corto": "Short break minutes",
+ "Minutos de descanso largo": "Long break minutes",
+ "Se acabó el tiempo.": "Time is up."
 });

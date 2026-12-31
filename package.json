@@ -18,13 +18,19 @@
     "@fontsource/instrument-serif": "^6.0.0",
     "@lucide/astro": "^1.96.0",
     "astro": "^7.5.3",
+    "dompurify": "^3.5.2",
     "exceljs": "^4.4.0",
     "gifenc": "^1.0.3",
+    "heic-to": "^1.6.7",
     "js-md5": "^0.11.0",
     "js-yaml": "^5.6.2",
     "jspdf": "^4.2.1",
+    "marked": "^18.4.5",
     "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^6.5.438",
+    "prettier": "^3.10.3",
     "qrcode": "^1.5.4",
+    "sql-formatter": "^15.10.1",
     "utif2": "^4.1.0"
   }
 }
