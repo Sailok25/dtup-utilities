@@ -83,6 +83,8 @@ for (const c of CONVERSIONS) PATHS[`convertir/${c.slug}/`] = `convert/${c.en}/`;
 PATHS['multimedia/'] = 'media/';
 for (const t of filetools) PATHS[`${t.slug}/`] = `${t.en}/`;
 
+PATHS['buscar/'] = 'search/';
+
 export const getLang = (current) => (`${current.pathname}/`.startsWith(url('en/')) ? 'en' : 'es');
 export const href = (lang, path = '') => url(lang === 'en' ? `en/${PATHS[path] ?? path}` : path);
 

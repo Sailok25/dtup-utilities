@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Converter from '../components/Converter.astro';
 import FormatLinks from '../components/FormatLinks.astro';
 import { TOOL_OF } from '../data/convert.js';
+import { SHOW_GUIDES } from '../data/site.js';
 import { tools } from '../data/site.js';
 import { useI18n } from '../i18n/routes.js';
 const { kind, from, to: target, note, slug } = Astro.props;
@@ -17,10 +18,14 @@ const description = `${en ? `${a} to ${b} converter that works in your browser, 
   <div class="tool-page prose">
     <p class="crumbs"><a href={to('')}>{t('Inicio')}</a> › <a href={to(`${tool.slug}/`)}>{t(tool.name)}</a> › {a} → {b}</p>
     <h1>{en ? `Convert ${a} to ${b}` : `Convertir ${a} a ${b}`}</h1>
-    <p>{note[lang]}</p>
+    {SHOW_GUIDES && <p>{note[lang]}</p>}
     <div class="panel"><Converter kind={kind} from={from} to={target} /></div>
-    <h2>{t('Cómo funciona')}</h2>
-    <p>{en ? `Choose your ${a} files and press Convert. Each file is encoded again as real ${b}, not just renamed.` : `Elige tus archivos ${a} y pulsa Convertir. Cada archivo se vuelve a codificar como ${b} real, no solo se le cambia el nombre.`}</p>
+    {SHOW_GUIDES && (
+      <Fragment>
+          <h2>{t('Cómo funciona')}</h2>
+      <p>{en ? `Choose your ${a} files and press Convert. Each file is encoded again as real ${b}, not just renamed.` : `Elige tus archivos ${a} y pulsa Convertir. Cada archivo se vuelve a codificar como ${b} real, no solo se le cambia el nombre.`}</p>
+      </Fragment>
+    )}
     <FormatLinks kind={kind} current={slug} />
   </div>
 </BaseLayout>

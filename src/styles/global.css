@@ -295,3 +295,13 @@ h1 em { white-space: nowrap; }
 .not-found { text-align: center; padding: clamp(48px, 10vw, 120px) 0; }
 .not-found[hidden] { display: none; }
 .not-found .code { font-family: 'Instrument Serif', serif; font-size: clamp(5rem, 22vw, 10rem); line-height: 1; color: var(--accent); margin: 0; }
+/* El desplegable de la portada debe quedar por encima de las tarjetas (y por debajo de la cabecera). */
+.hero { position: relative; z-index: 5; }
+.searchbox li.all-results a { color: var(--accent); font-size: .9rem; font-weight: 600; }
+.search-page { padding-block: clamp(24px, 6vw, 56px); }
+.search-page form { display: flex; align-items: center; gap: 10px; max-width: 576px; padding: 6px 6px 6px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; }
+.search-page form:focus-within { border-color: var(--accent); }
+.search-page form input { flex: 1; width: 100%; min-width: 0; margin: 0; padding: 0; border: 0; background: none; outline: 0; font-size: 16px; }
+.search-page .count { min-height: 1.5em; }
+.hit { display: grid; }
+.hit[hidden] { display: none; }

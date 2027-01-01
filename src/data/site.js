@@ -8,6 +8,9 @@ export const SITE = { name: 'DTUP', tagline: 'Herramientas gratuitas, rápidas y
 // icon: nombre de un icono de Lucide (ver components/Icon.astro)
 export { categories };
 
+// Pon true cuando hayas escrito los textos: "Cómo funciona", consejos y preguntas frecuentes.
+export const SHOW_GUIDES = false;
+
 // La primera categoría es la principal; una herramienta puede estar en varias.
 export const tools = [
   { slug: 'convertir-imagen', categories: ['conversores'], icon: 'FileImage', name: 'Conversor de Imágenes', description: 'JPG, PNG, WEBP, GIF, ICO, PDF y más.' },

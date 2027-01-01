@@ -1,0 +1,26 @@
+---
+import { Search } from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ToolCard from '../components/ToolCard.astro';
+import { tools } from '../data/site.js';
+import { useI18n } from '../i18n/routes.js';
+const { lang, t, to } = useI18n(Astro.url);
+---
+<BaseLayout title={t('Resultados de búsqueda')} noindex>
+  <div class="search-page">
+    <h1>{t('Resultados de búsqueda')}</h1>
+    <form action={to('buscar/')} role="search">
+      <Search size={18} aria-hidden="true" />
+      <input name="q" type="search" autocomplete="off" placeholder={t('Busca una herramienta…')} aria-label={t('Buscar herramienta')} />
+      <button class="btn primary">{t('Buscar')}</button>
+    </form>
+    <p class="muted count" role="status"></p>
+    <div class="tiles">
+      {tools.map((x) => <div class="hit" data-name={t(x.name)} data-description={t(x.description)} hidden><ToolCard tool={x} /></div>)}
+    </div>
+    <p class="none" hidden>{t('No hay herramientas con ese nombre.')} <a class="link" href={`${to('soporte/')}?motivo=sugerencia`}>{t('Sugiere que la añadamos aquí')}</a>.</p>
+  </div>
+</BaseLayout>
+<script>
+  import '../scripts/search-page.js';
+</script>

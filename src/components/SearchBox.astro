@@ -6,7 +6,7 @@ const { large = false, id } = Astro.props;
 const { t, to } = useI18n(Astro.url);
 const items = tools.map((x) => [t(x.name), t(x.description), to(`${x.slug}/`)]);
 ---
-<div class:list={['searchbox', { large }]} data-items={JSON.stringify(items)}>
+<div class:list={['searchbox', { large }]} data-items={JSON.stringify(items)} data-results={to('buscar/')} data-all={t('Ver todos los resultados')}>
   <Search size={large ? 18 : 16} aria-hidden="true" />
   <input id={id} type="search" autocomplete="off" placeholder={large ? t('Busca una herramienta…') : t('Buscar…')} aria-label={t('Buscar herramienta')} />
   {large && <kbd>/</kbd>}
@@ -14,17 +14,17 @@ const items = tools.map((x) => [t(x.name), t(x.description), to(`${x.slug}/`)]);
   <p class="no-results" hidden>{t('No hay herramientas con ese nombre.')}</p>
 </div>
 <script>
-  const norm = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+  import { rank } from '../scripts/search.js';
   document.querySelectorAll<HTMLElement>('.searchbox:not([data-ready])').forEach((box) => {
     box.dataset.ready = '1';
     const items: string[][] = JSON.parse(box.dataset.items!);
     const input = box.querySelector('input')!, list = box.querySelector('ul')!, none = box.querySelector('p')!;
     const close = () => { list.hidden = none.hidden = true; };
+    const results = () => `${box.dataset.results}?q=${encodeURIComponent(input.value.trim())}`;
     function update() {
-      const q = norm(input.value.trim());
+      const q = input.value.trim();
       if (!q) return close();
-      const found = items.filter(([name, desc]) => norm(`${name} ${desc}`).includes(q))
-        .sort((a, b) => Number(norm(b[0]).includes(q)) - Number(norm(a[0]).includes(q))).slice(0, 8);
+      const found = rank(q, items, ([name, desc]) => [name, desc]).slice(0, 8);
       list.replaceChildren(...found.map(([name, desc, href]) => {
         const li = document.createElement('li'), a = document.createElement('a');
         a.href = href;
@@ -32,13 +32,17 @@ const items = tools.map((x) => [t(x.name), t(x.description), to(`${x.slug}/`)]);
         li.append(a);
         return li;
       }));
+      const all = document.createElement('li');
+      all.className = 'all-results';
+      all.append(Object.assign(document.createElement('a'), { href: results(), textContent: box.dataset.all }));
+      list.append(all);
       list.hidden = !found.length;
       none.hidden = !!found.length;
     }
     input.addEventListener('input', update);
     input.addEventListener('focus', update);
     input.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') list.querySelector('a')?.click();
+      if (e.key === 'Enter' && input.value.trim()) location.href = results();
       if (e.key === 'ArrowDown') { e.preventDefault(); list.querySelector('a')?.focus(); }
     });
     box.addEventListener('keydown', (e) => { if (e.key === 'Escape') { close(); input.blur(); } });

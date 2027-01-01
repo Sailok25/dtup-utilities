@@ -604,3 +604,11 @@ Object.assign(EN, {
  "Hashes, velocidad de clic y otras utilidades.": "Hashes, click speed and other utilities.",
  "Todas las herramientas": "All tools"
 });
+
+Object.assign(EN, {
+ "Resultados de búsqueda": "Search results",
+ "Buscar": "Search",
+ "Sugiere que la añadamos aquí": "Suggest that we add it here",
+ "{n} resultados para «{q}»": "{n} results for “{q}”",
+ "Ver todos los resultados": "See all results"
+});
