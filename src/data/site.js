@@ -1,7 +1,7 @@
 // Cambia aquí el nombre, las categorías y las herramientas.
 import generic from '../tools/index.js';
 import filetools from '../filetools/index.js';
-import { categories, categoryOf } from './categories.js';
+import { categories, categoryOf, groupTools } from './categories.js';
 
 export const SITE = { name: 'DTUP', tagline: 'Herramientas gratuitas, rápidas y sin registro' };
 
@@ -61,5 +61,8 @@ tools.push(...filetools.map((t) => ({ slug: t.slug, categories: [t.category], ic
 // Cada utilidad queda en la categoría indicada en categories.js.
 tools.forEach((t) => (t.categories = [categoryOf(t.slug, t.categories[0])]));
 
-export const toolsIn = (id) => tools.filter((t) => t.categories.includes(id));
+// Herramientas de una categoría por subcategorías, y todas seguidas en ese mismo orden.
+export const groupsIn = (id) =>
+  groupTools(categories.find((c) => c.id === id), tools.filter((t) => t.categories.includes(id)));
+export const toolsIn = (id) => groupsIn(id).flatMap((group) => group.tools);
 export const url = (path = '') => `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${path}`;

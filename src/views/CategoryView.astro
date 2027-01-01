@@ -2,11 +2,11 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ToolCard from '../components/ToolCard.astro';
 import Icon from '../components/Icon.astro';
-import { toolsIn } from '../data/site.js';
+import { groupsIn } from '../data/site.js';
 import { useI18n } from '../i18n/routes.js';
 const { category } = Astro.props;
 const { lang, t } = useI18n(Astro.url);
-const list = toolsIn(category.id);
+const groups = groupsIn(category.id);
 const title = lang === 'en' ? `Free online ${t(category.name).toLowerCase()} tools` : `Herramientas de ${category.name.toLowerCase()} online gratis`;
 const description = `${t(category.description)} ${lang === 'en' ? 'Free, no sign-up' : 'Gratis y sin registro'}.`;
 ---
@@ -18,5 +18,10 @@ const description = `${t(category.description)} ${lang === 'en' ? 'Free, no sign
     </div>
     <p class="muted">{t(category.description)}</p>
   </section>
-  <div class="tiles section">{list.map((x) => <ToolCard tool={x} />)}</div>
+  {groups.map((group) => (
+    <section class="section">
+      {group.name && <h2 class="subcategory">{t(group.name)}</h2>}
+      <div class="tiles">{group.tools.map((x) => <ToolCard tool={x} />)}</div>
+    </section>
+  ))}
 </BaseLayout>

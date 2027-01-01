@@ -29,6 +29,24 @@ On Windows PowerShell, use `npm.cmd` if script execution is disabled.
 | `src/data` | Categories, guides and site settings |
 | `src/i18n` | Translations and localized URLs |
 
+## Choose a category
+
+| Question | Category |
+| --- | --- |
+| Does it create something new? | `generadores` |
+| Does it turn a format, unit or representation into another? | `conversores` |
+| Does the result depend on chance? | `aleatoriedad` |
+| Does it work with colour, images or visual aspects? | `diseno` |
+| Does it change, clean or analyse text? | `texto` |
+| Does it work with dates, times or calendars? | `tiempo` |
+| Does it solve a calculation or numeric problem? | `calculadoras` |
+| Does it work with code, data structures or programming? | `desarrollo` |
+| Does it edit image, audio or video files? | `multimedia` |
+| Does it work specifically with PDF documents? | `pdf` |
+| None of the above? | `utilidades` |
+
+Then add its URL slug to the right subcategory in `src/data/categories.js`.
+
 ## Add a simple tool
 
 Add one `T(...)` entry to a file in `src/tools`. Texts are written as `[Spanish, English]`. For example, in `src/tools/text.js`:

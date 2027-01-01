@@ -73,7 +73,7 @@ for (const t of generic) PATHS[`${t.slug}/`] = `${t.en}/`;
 PATHS['conversores/'] = 'converters/';
 PATHS['aleatoriedad/'] = 'randomness/';
 PATHS['tiempo/'] = 'time/';
-PATHS['herramientas/'] = 'utilities/';
+PATHS['utilidades/'] = 'utilities/';
 
 PATHS['convertir-imagen/'] = 'image-converter/';
 PATHS['convertir-audio/'] = 'audio-converter/';
